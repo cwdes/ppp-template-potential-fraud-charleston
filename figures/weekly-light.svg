@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Approved in a burst</title>
+<desc>Column chart. Local $96,700-template loans by week approved, Feb 19, 2021 to May 29, 2021. week of Feb 15: 1; week of Feb 22: 2; week of Mar 01: 0; week of Mar 08: 0; week of Mar 15: 0; week of Mar 22: 8; week of Mar 29: 5; week of Apr 05: 38; week of Apr 12: 15; week of Apr 19: 18; week of Apr 26: 67; week of May 03: 2; week of May 10: 10; week of May 17: 18; week of May 24: 10.</desc>
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="56.0" y="28.0" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Approved in a burst</text>
+<text x="56.0" y="48.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal">Local $96,700 loans by week approved: all 194 between Feb 19 and May 29, 2021</text>
+<line x1="56.0" y1="256.0" x2="736.0" y2="256.0" stroke="#8c959f" stroke-width="1"/>
+<text x="48.0" y="260.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="normal">0</text>
+<line x1="56.0" y1="203.4" x2="736.0" y2="203.4" stroke="#e6eaef" stroke-width="1"/>
+<text x="48.0" y="207.4" font-size="11" fill="#59636e" text-anchor="end" font-weight="normal">20</text>
+<line x1="56.0" y1="150.9" x2="736.0" y2="150.9" stroke="#e6eaef" stroke-width="1"/>
+<text x="48.0" y="154.9" font-size="11" fill="#59636e" text-anchor="end" font-weight="normal">40</text>
+<line x1="56.0" y1="98.3" x2="736.0" y2="98.3" stroke="#e6eaef" stroke-width="1"/>
+<text x="48.0" y="102.3" font-size="11" fill="#59636e" text-anchor="end" font-weight="normal">60</text>
+<path d="M59.0,256.0 V256.0 Q59.0,253.4 61.6,253.4 H95.7 Q98.3,253.4 98.3,256.0 V256.0 Z" fill="#f47230"/>
+<text x="78.7" y="274.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="normal">Feb 15</text>
+<path d="M104.3,256.0 V254.7 Q104.3,250.7 108.3,250.7 H139.7 Q143.7,250.7 143.7,254.7 V256.0 Z" fill="#f47230"/>
+<text x="169.3" y="274.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="normal">Mar 1</text>
+<path d="M285.7,256.0 V239.0 Q285.7,235.0 289.7,235.0 H321.0 Q325.0,235.0 325.0,239.0 V256.0 Z" fill="#f47230"/>
+<path d="M331.0,256.0 V246.9 Q331.0,242.9 335.0,242.9 H366.3 Q370.3,242.9 370.3,246.9 V256.0 Z" fill="#f47230"/>
+<path d="M376.3,256.0 V160.1 Q376.3,156.1 380.3,156.1 H411.7 Q415.7,156.1 415.7,160.1 V256.0 Z" fill="#f47230"/>
+<text x="396.0" y="274.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="normal">Apr 5</text>
+<path d="M421.7,256.0 V220.6 Q421.7,216.6 425.7,216.6 H457.0 Q461.0,216.6 461.0,220.6 V256.0 Z" fill="#f47230"/>
+<path d="M467.0,256.0 V212.7 Q467.0,208.7 471.0,208.7 H502.3 Q506.3,208.7 506.3,212.7 V256.0 Z" fill="#f47230"/>
+<path d="M512.3,256.0 V83.9 Q512.3,79.9 516.3,79.9 H547.7 Q551.7,79.9 551.7,83.9 V256.0 Z" fill="#f47230"/>
+<text x="532.0" y="73.9" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">67</text>
+<path d="M557.7,256.0 V254.7 Q557.7,250.7 561.7,250.7 H593.0 Q597.0,250.7 597.0,254.7 V256.0 Z" fill="#f47230"/>
+<text x="577.3" y="274.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="normal">May 3</text>
+<path d="M603.0,256.0 V233.7 Q603.0,229.7 607.0,229.7 H638.3 Q642.3,229.7 642.3,233.7 V256.0 Z" fill="#f47230"/>
+<path d="M648.3,256.0 V212.7 Q648.3,208.7 652.3,208.7 H683.7 Q687.7,208.7 687.7,212.7 V256.0 Z" fill="#f47230"/>
+<path d="M693.7,256.0 V233.7 Q693.7,229.7 697.7,229.7 H729.0 Q733.0,229.7 733.0,233.7 V256.0 Z" fill="#f47230"/>
+<text x="396.0" y="294.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="normal">Week approved</text>
+</svg>
