@@ -1,5 +1,7 @@
 # Do $96,700-template borrowers appear in federal court records? (CourtListener check)
 
+> **Superseded (2026-12-29):** this check was inconclusive. The follow-up on PACER's own case list passed its recall bar and found template borrowers matching South Carolina federal criminal defendants no more often than a comparison group (3 of 134 vs 5 of 290). See [`2026-12-26-template-pacer-check.md`](2026-12-26-template-pacer-check.md).
+
 **Status: PLAN, written 2026-12-22 before any query was run. Blocked on a CourtListener API token** (the API returns 401 without one; the website's bot check stopped the October attempt, and we don't work around bot checks). Results will go in a later section; the plan stays as written.
 
 ## Question

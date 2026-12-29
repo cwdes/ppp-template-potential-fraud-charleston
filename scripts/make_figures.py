@@ -196,13 +196,14 @@ def draw_weekly(t, weeks, ys, d0, d1):
 
 
 def draw_status(t):
-    """'Where it stands' diagram: established -> open question -> waiting on -> next."""
+    """'Where it stands' diagram: established -> open question -> follow-up (checked / pending) -> next."""
     W, H = 760, 300
     s = Svg(W, H, t, "Where it stands",
             "Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, "
             "41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, "
-            "134 borrowers, about $4.05 million outside any known case. Waiting on: court records and "
-            "local business records. Next: update the findings as records arrive.")
+            "134 borrowers, about $4.05 million outside any known case. Checked: federal court records, no confirmed "
+            "charges beyond the known case. Waiting on: local business records. Next: update the findings as records "
+            "arrive.")
     tint = {"light": ("#eaf2fd", "#fdf0e9"), "dark": ("#0f2540", "#3a2012")}[t["mode"]]
     styles = {"done": (t["blue"], tint[0], None), "open": (t["orange"], tint[1], None),
               "wait": (t["axis"], t["bg"], "5 4"), "next": (t["axis"], t["bg"], None)}
@@ -227,19 +228,19 @@ def draw_status(t):
         s.parts.append(f'<path d="M{x2 - 7:.1f},{y2 - 4:.1f} L{x2:.1f},{y2:.1f} L{x2 - 7:.1f},{y2 + 4:.1f}" '
                        f'fill="none" stroke="{t["axis"]}" stroke-width="1.2"/>')
 
-    cols = [(16, 186, "ESTABLISHED"), (232, 160, "OPEN QUESTION"), (424, 180, "WAITING ON"), (636, 108, "NEXT")]
+    cols = [(16, 186, "ESTABLISHED"), (232, 160, "OPEN QUESTION"), (424, 180, "FOLLOW-UP"), (636, 108, "NEXT")]
     for x, w, head in cols:
         s.text(x + w / 2, 30, head, 11, t["text2"], "middle", "600")
     a1 = box(16, 46, 186, 66, "done", ["194 loans claim $96,700", "≈ 8 expected by chance"])
     a2 = box(16, 124, 186, 66, "done", ["Not lender software", "41–156× more common locally"])
     a3 = box(16, 202, 186, 66, "done", ["On 10 of 12 loans", "in a federal fraud case"])
     b = box(232, 112, 160, 90, "open", ["184 loans", "134 borrowers, ≈ $4.05M", "outside any known case"])
-    c1 = box(424, 66, 180, 76, "wait", ["Court records", "Are any of the 134", "charged?"])
-    c2 = box(424, 172, 180, 76, "wait", ["Local business records", "Did the businesses exist", "before 2020?"])
+    c1 = box(424, 66, 180, 76, "done", ["Court records: checked", "No confirmed charges", "beyond the known case"])
+    c2 = box(424, 172, 180, 76, "wait", ["Local records: pending", "Did the businesses", "exist before 2020?"])
     d = box(636, 112, 108, 90, "next", ["Update the", "findings as", "records arrive"], bold_first=False)
     for a in (a1, a2, a3):
         arrow(a, b)
-    arrow(b, c1); arrow(b, c2); arrow(c1, d); arrow(c2, d)
+    arrow(b, c1); arrow(b, c2); arrow(c2, d)
     return s
 
 

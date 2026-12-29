@@ -7,7 +7,8 @@ By Cooper DesMarteau
 - In spring 2021, **194 Paycheck Protection Program loans**, 95% of them in the Charleston, SC area, were approved for borrowers who all reported the same annual income: **$96,700**. Chance predicts about 8. The probability of seeing 194 by chance is around 10⁻¹⁹⁰.
 - The loans are nearly all one-person businesses: 73% claim mobile food service or food-service contracting, 95% are in Charleston, Berkeley and Dorchester counties, and all were approved between February 19 and May 29, 2021. They total **$4.3 million** across **140 borrowers**.
 - The figure is **not a software default**. 183 of the 194 came through four online lenders, and within each lender the figure is **41 to 156 times more common in the Charleston area** than anywhere else they lent in the Carolinas. The source is local.
-- **It links to a federal fraud case.** 10 of the 12 loans in a 2023 federal case from North Charleston carry the same figure. The other **184 loans (134 borrowers, about $4.05 million)** are not part of any public prosecution I could find. A search of federal court records was inconclusive (section 6).
+- **It links to a federal fraud case.** 10 of the 12 loans in a 2023 federal case from North Charleston carry the same figure. The other **184 loans (134 borrowers, about $4.05 million)** are not part of any public prosecution I could find. A search of the federal criminal cases filed in South Carolina since April 2020 found no confirmed charges against those borrowers. They match defendants' names no more often than a comparison group does (section 6).
+- **Most of it was forgiven or written off.** Of those 184 loans, 124 were forgiven and 52 were charged off as unpaid (SBA data as of 30 September 2024).
 - None of this shows what any individual borrower knew or intended. It shows that the applications had a **common origin**.
 
 ## 1. How a loan amount reveals a claimed income
@@ -37,7 +38,8 @@ I first noticed the figure in the loans of a federal fraud case (section 5), the
 | Loan amounts | exactly $20,146 (first draw) or $28,204 (second draw, food) |
 | Business profile | 98% one-person. Every loan reports 1 job and "existing 2+ years" |
 | When | all approved between 19 February and 29 May 2021, 67 of them in one week |
-| Never repaid or forgiven (charged off) | 27%, against 13.5% for 2021 one-person loans locally |
+| Forgiven | 133 of 194 (forgiveness totalling $2.97 million, including interest) |
+| Never repaid or forgiven (charged off) | 52 of 194 (27%), against 13.5% for 2021 one-person loans locally |
 
 Statewide in SC and NC, 254 loans carry the figure. Outside the Charleston area it is rare and scattered.
 
@@ -66,7 +68,7 @@ Within every one of the four lenders, the figure is concentrated in the Charlest
 - **County and city business licences** (2019 to 2021, obtained by public records request) and **state mobile-food-unit inspections** (public, from August 2021): almost no template borrower leaves a trace. But almost no *other* one-person food borrower from 2021 does either (0 of 62 and 2 of 234 in the comparison groups). Even food businesses set up as companies rarely match by name. **The test has no power, so I count it as uninformative, not as evidence either way.**
 - **Growth:** distinct one-person mobile-food borrowers in the tri-county rose from 10 in 2020 to 226 in 2021, about 23-fold (16-fold without the template loans). Other industries grew about 3-fold. Exploratory, but it suggests the template is part of a wider surge in one-person "food truck" applications.
 
-Owner and permit-holder names would settle it, and they have been requested from the agencies that hold them.
+Owner and permit-holder names would settle it. One licensing office's list has come back, and it is **uninformative**. It covers North Charleston, unincorporated Charleston County and a few small towns, but almost no one-person PPP food borrower, template or not, holds a licence there in their own name (0 of 38 template borrowers vs 1 of 55 comparison borrowers). Other agencies' lists are pending.
 
 ## 5. The link to a prosecuted case
 
@@ -81,21 +83,53 @@ In 2023, federal prosecutors in South Carolina indicted eight people from North 
 - cases that are sealed or not yet charged;
 - prosecutors charging a representative subset.
 
-Public data can't tell these apart.
+Public data can't tell these apart. Section 6 checks the court record: so far, it shows no confirmed federal charges in South Carolina beyond the known case.
+
+**What happened to the money.** Of the 184 loans outside the case (SBA status as of 30 September 2024):
+- 124 were forgiven, with forgiveness totalling $2.76 million, including interest;
+- 52 were charged off as unpaid ($1.12 million);
+- 3 are marked paid in full with no forgiveness recorded;
+- the SBA withholds the status of 5.
+
+All 52 charged-off loans are outside the case. Counts come from `scripts/template_outcomes.py`.
 
 ## 6. Do the other borrowers appear in federal court records?
 
-I searched CourtListener's federal docket index for all 134 borrowers, looking for South Carolina criminal or government cases filed since April 2020 with a fraud charge. I also searched for two comparison groups: 290 randomly drawn one-person borrowers from the same ZIP codes, and 207 other one-person food borrowers. Before running it, I set a rule: if the search couldn't find at least half of the PPP defendants we already know about, a low count for the template group would mean nothing.
+**Short answer: no charges have been confirmed against them, and they match defendants' names no more often than a comparison group of similar borrowers.**
 
-**It couldn't, so the check is inconclusive.**
+I ran this twice. The first attempt, on a free index, failed its own quality bar. The second, on the courts' own index, passed it.
 
-- **The search itself works.** Given defendants exactly as the index records them, it found 17 of 17.
-- **The index doesn't.** It found only 18 of 51 known South Carolina PPP defendants (35%). Starting from the names on their PPP loans, it found 4 of 17 (24%).
-- **Results:** none of the 134 template borrowers, and none of the 290 comparison borrowers, could be tied to a federal fraud case. Three template names matched other federal cases (an immigration suit and two drug and firearm cases), at about the comparison group's rate, which is what common names colliding looks like. Given the recall, none of this says anything either way.
+**The PACER search.** PACER's case locator is the federal courts' index of every case, with every defendant listed. I downloaded every criminal case (indictments and informations, case type `cr`) filed in the District of South Carolina from 1 April 2020 (the PPP launch) to 29 December 2026: 5,502 cases and 7,795 defendant entries. I matched three groups against it by name:
+- the 134 template borrowers outside the known case;
+- 290 one-person borrowers drawn at random from the same ZIP codes;
+- 207 other one-person food borrowers, for description only.
 
-The diagnosis was the most useful part. The free index only has cases someone has bought from the court system or uploaded, and its party lists are incomplete. The Trendsetter case is in the index, but every one of its entries lists only the lead defendant, so 7 of its 8 borrowers can't be found by name. Not every multi-defendant case looks like that, but enough do that a missing name means little. Rings are what a template points to, so this gap matters most here. A real test would need PACER's own case locator, which lists every party.
+The rules, the matching code and the end date were committed before any search. The site's party search failed, so the list came from its case search, one year at a time, and one parsing fix followed the first file. The findings file lists every change.
 
-So the claim stays where it was: these 184 loans aren't in any Justice Department release or court filing I found, and the free court index can neither add cases nor rule them out.
+- **First, does the search find people we know were charged?** Yes.
+  - It found 24 of 28 known South Carolina PPP defendants on their own cases. In all 4 misses the court lists the defendant under another name: two only by a nickname, one by an alias surname, and one without the nickname the press release used.
+  - Starting from the names on known defendants' PPP loans, it found 9 of 12. The 3 misses are civil False Claims Act suits, which a criminal search leaves out.
+  - The rule set beforehand was that anything under 50% would make the result meaningless. This search cleared it easily.
+- **The result.**
+
+  | Group | Matches a defendant's name |
+  |---|---|
+  | Template borrowers | 3 of 134 (2.2%) |
+  | Comparison borrowers | 5 of 290 (1.7%) |
+
+  The difference is not significant (one-sided Fisher exact test, p = 0.49). Common names alone collide at about this rate. In one case, two different borrowers with the same name, in different ZIP codes, both match the same defendant.
+- **The 3 template matches.** Two are on firearms and drug cases. One has no public charge data yet. None is a confirmed pandemic-relief case, and a shared name alone doesn't show it's the same person.
+
+**How much this rules out.** A broad wave of prosecutions among these borrowers would have shown up. A handful could still hide among the chance matches: roughly 5 to 7 charged borrowers would still fit the numbers. And the search can't see some things:
+- fully sealed cases;
+- magistrate-stage complaints (`mj`) and petty offences (`po`), which weren't pulled;
+- state courts;
+- other federal districts;
+- charges not yet filed. PPP fraud can be charged until about 2031.
+
+**The first attempt (CourtListener), kept for the record.** The free CourtListener index found only 18 of 51 known South Carolina PPP defendants. Its party lists are incomplete: every entry for the Trendsetter case lists only the lead defendant, so 7 of its 8 borrowers can't be found by name. By the rule set beforehand, that result was inconclusive. It's the reason the PACER search was worth paying for.
+
+**What it means.** The template points to a common source. Apart from the Trendsetter case, the court record shows no confirmed federal charges in South Carolina against anyone else that source touched, as of the end of 2026. That fits a preparer or promoter whose clients weren't prosecuted. It also fits cases that are sealed or not yet charged. Court records can't separate the two.
 
 ## 7. What this does and doesn't show
 
@@ -107,7 +141,10 @@ So the claim stays where it was: these 184 loans aren't in any Justice Departmen
 
 **Shows (high confidence, with a caveat):** the income figure on most of these applications was not the applicants' own. Even an honest preparer reusing one number would mean the applications misstated income.
 
+**Shows (as of 29 December 2026):** no confirmed federal criminal charges in South Carolina against the borrowers outside the known case (section 6).
+
 **Does not show:**
+- that any borrower is cleared. Not being charged isn't being cleared, and sealed or future cases wouldn't show;
 - that any particular borrower knew about, intended or benefited from fraud. Some may have been recruited with false promises, or had their identities used;
 - whether the businesses existed (section 4);
 - who prepared the applications. The SBA and the lenders hold that information; the public data doesn't.
@@ -122,7 +159,8 @@ Kept on purpose, because negative results show how much weight the positive ones
 - **"Online lenders give out maximum loans more often":** shrinks from 3–4x to about 1.4x once you compare like with like (same period, same industry).
 - **Property records (land use, unrelated people at one address):** no usable signal.
 - **Licence and inspection matching:** no power (section 4).
-- **Federal court index search:** inconclusive. It finds well under half of known PPP defendants by name, and can miss co-defendants in multi-defendant cases (section 6).
+- **One licensing office's owner-name list:** no power (section 4).
+- **Free federal court index search:** inconclusive. It finds well under half of known PPP defendants by name, and can miss co-defendants in multi-defendant cases. Superseded by the PACER search (section 6).
 
 ## 9. Method and data
 
@@ -131,7 +169,8 @@ Kept on purpose, because negative results show how much weight the positive ones
   - Justice Department press releases and court filings for pandemic-fraud cases in the District of South Carolina and the Western District of North Carolina (137 defendants).
   - The House Select Subcommittee staff report (December 2022) for lender platforms.
 - **Other sources:**
-  - Charleston County and North Charleston business licences, by public records request.
+  - PACER Case Locator: every federal criminal (`cr`) case in the District of South Carolina, filed April 2020 to December 2026.
+  - Charleston County and North Charleston business licences, by public records request, including owner names for 2019 to 2021.
   - SC mobile food unit inspection reports, from the state's public Food Grades search.
 - **Code:** template detector, platform check and the other tests are in this repository's `scripts/`. Each finding is in `findings/`, dated, with its plan written before its results where it was a pre-registered test.
 - **Privacy:** no individual borrower is named anywhere. Row-level matches stay offline.
