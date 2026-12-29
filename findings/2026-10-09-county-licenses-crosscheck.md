@@ -128,4 +128,4 @@ The template question about the 722330 licence code cannot be answered from this
 
 - Done 2026-10-09: script run, tables filled.
 - No template loan has a name-supported match, so there is nothing to compare against the application from this list. The 6 flagged name-supported pairs (in `outputs/county_license_matches.csv`) can be read individually, as context only.
-- The North Charleston city licence request (#5) covers the jurisdiction most of the template loans fall in. This county list does not replace it.
+- The North Charleston city licence request covers the jurisdiction most of the template loans fall in. This county list does not replace it.

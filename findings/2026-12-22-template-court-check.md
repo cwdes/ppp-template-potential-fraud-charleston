@@ -4,7 +4,7 @@
 
 ## Question
 
-The $96,700 template sits on 194 local loans. 10 belong to the prosecuted Operation Trendsetter ring. That leaves **184 loans, held by 134 distinct borrower identities** (normalised name + ZIP), with no public prosecution found so far. Are any of those 134 parties to federal cases in the District of South Carolina, and is that more often than for comparable borrowers who don't carry the template?
+The $96,700 template sits on 194 local loans. 10 belong to the prosecuted Operation Trendsetter case. That leaves **184 loans, held by 134 distinct borrower identities** (normalised name + ZIP), with no public prosecution found so far. Are any of those 134 parties to federal cases in the District of South Carolina, and is that more often than for comparable borrowers who don't carry the template?
 
 ## Why a court check needs controls
 

@@ -4,7 +4,7 @@
 
 **Status: screening only; run 2026-10-15. Result: mostly negative, with one weak signal.** The city's reply to 2026-FOIA-886 is a list of 4,113 *new* business licences issued 2019-2021. About two-thirds of its addresses were already in the Charleston County list (FOIA-2026-01693). In North Charleston ZIPs, the 111 one-person $96,700-template loans match a licensed address at the same rate as unflagged one-person loans (24.3% vs 24.0%). None of them has a name-supported match, and with only about 0.5 expected by chance, that zero says nothing. Flagged one-person loans as a whole match a little less often than unflagged ones (20.3% vs 24.0%). That difference is weak, and it comes mostly from the max-loan screen. Nothing here is a finding about any business or person. Loans are at most *flagged as statistically unusual* by earlier screens, and a licence match or non-match is context, not proof.
 
-Source: City of North Charleston public records response to request 2026-FOIA-886 (request #5, sent 2026-10-08; file "FOIA 886.xlsx", kept gitignored under `data/raw/requests/city-of-north-charleston-sc-2026-foia-886/`). PPP loans: SBA PPP FOIA, local extract (`data/raw/ppp_local_240930.csv`). Script: `scripts/load_nchas_licenses.py`. Row-level pairs, which name businesses and people, are only in `outputs/nchas_license_matches.csv` (gitignored). The full summary is in `outputs/nchas_licenses_summary.txt`.
+Source: City of North Charleston public records response to request 2026-FOIA-886 (sent 2026-10-08; file "FOIA 886.xlsx", kept gitignored under `data/raw/requests/city-of-north-charleston-sc-2026-foia-886/`). PPP loans: SBA PPP FOIA, local extract (`data/raw/ppp_local_240930.csv`). Script: `scripts/load_nchas_licenses.py`. Row-level pairs, which name businesses and people, are only in `outputs/nchas_license_matches.csv` (gitignored). The full summary is in `outputs/nchas_licenses_summary.txt`.
 
 ## Question
 
@@ -121,4 +121,4 @@ Only about a fifth (310) are a clean 1:1 address. Most matches are co-location a
 ## Next
 
 - The city did not send owner names, account numbers, mailing addresses or renewal/expiry dates. A short follow-up to the city could ask for the full active-licence list 2019-2021 (including renewals) with location ZIP. That would be needed before any template borrower could be tied to their own licence.
-- The SCDA food-truck permit request (#4) remains the more direct test of the "food truck" template.
+- The SCDA food-truck permit request remains the more direct test of the "food truck" template.

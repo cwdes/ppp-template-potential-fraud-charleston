@@ -97,7 +97,7 @@ These checks were chosen **after** seeing the results above. They describe; they
 
 The evidence that the method finds food trucks is **suggestive, not strong**. Each control row is small: against the 9.2% restaurant rate, 5/32 gives one-sided p = 0.17, 4/16 p = 0.055, 6/29 p = 0.048. Pooled, the business-form food borrowers reach 11/61 (18%), p = 0.026. The restaurant rate is also an impure floor, because some restaurants run trucks. Still, one-person 2021 "food truck" borrowers, template or not, almost never match (0.7%).
 
-**The confound that stops a conclusion.** A business-form borrower carries a trade name and often a commercial address, and both link to a truck's inspection record. A one-person borrower's PPP name is a person and the address is a home, so a real one-person truck links only if it was inspected at the owner's home address. So 0.7% may mean these borrowers weren't operating permitted food trucks, or only that one-person trucks can't be linked this way. This data cannot tell those apart. Permit records that list the **permit holder's** name (SCDA, pre-Aug-2021) or licences with **owner** names (North Charleston) would. They are what follow-ups 04b and 05b ask for.
+**The confound that stops a conclusion.** A business-form borrower carries a trade name and often a commercial address, and both link to a truck's inspection record. A one-person borrower's PPP name is a person and the address is a home, so a real one-person truck links only if it was inspected at the owner's home address. So 0.7% may mean these borrowers weren't operating permitted food trucks, or only that one-person trucks can't be linked this way. This data cannot tell those apart. Permit records that list the **permit holder's** name (SCDA, pre-Aug-2021) or licences with **owner** names (North Charleston) would. They are what the follow-up records requests ask for.
 
 **Context: one-person "mobile food services" borrowers surged in 2021.** Distinct one-person borrowers (normalised name + ZIP) with a loan approved in each year:
 
@@ -121,7 +121,7 @@ One-person loans grew everywhere in 2021, when the SBA let sole proprietors use 
 | Comparison, one-person 2021 | 130 | 0 |
 | Control: business-form food borrowers, any year | 41 | 1 (2.4%) |
 
-Even business-form borrowers almost never match on name. The licence lists cannot answer the question by address or by name. Only owner or permit-holder names can, which is what follow-ups 04b, 05b and 07b asked for (sent 2026-12-22).
+Even business-form borrowers almost never match on name. The licence lists cannot answer the question by address or by name. Only owner or permit-holder names can, which is what the follow-up records requests asked for (sent 2026-12-22).
 
 ### What it shows
 

@@ -22,7 +22,7 @@ to sources whose terms allow API use:
                  published derived database must be shared under ODbL.
 
 The real at-scale answer is the state bulk files (NC master file subscription, SC corporations
-bulk data, or a public-records extract); see docs/records-request-sos-formation-dates.md.
+bulk data, or a public-records extract).
 Once those exist, match locally instead of calling an API 25,000 times.
 
 Usage (from repo root):

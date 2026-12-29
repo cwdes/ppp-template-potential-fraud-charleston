@@ -72,7 +72,7 @@ Owner and permit-holder names would settle it, and they have been requested from
 
 In 2023, federal prosecutors in South Carolina indicted eight people from North Charleston in a pandemic-relief fraud case (Operation Trendsetter). Five have since been sentenced. Searching the SBA data for the defendants finds 12 PPP loans. Those 12, plus 3 EIDL advances, add up exactly to the $295,841 the Justice Department said the scheme obtained. 11 of the 12 sit at one apartment building.
 
-**10 of those 12 loans carry the $96,700 figure**: 7 first draws at $20,146 and 3 second draws at $28,204, claiming mobile food service. This is where the investigation started. I saw the figure in the ring's loans and then asked how many other loans share it. So the 10 of 12 isn't independent confirmation of the detector. What it does show is that the figure is tied to applications a court has already examined.
+**10 of those 12 loans carry the $96,700 figure**: 7 first draws at $20,146 and 3 second draws at $28,204, claiming mobile food service. This is where the investigation started. I saw the figure in the case's loans and then asked how many other loans share it. So the 10 of 12 isn't independent confirmation of the detector. What it does show is that the figure is tied to applications a court has already examined.
 
 **That leaves 184 template loans outside the case**, held by 134 borrowers and worth about $4.05 million. Possible explanations include:
 
@@ -112,7 +112,7 @@ So the claim stays where it was: these 184 loans aren't in any Justice Departmen
 - whether the businesses existed (section 4);
 - who prepared the applications. The SBA and the lenders hold that information; the public data doesn't.
 
-**Blind spots.** This method only catches preparers who reuse an income figure. A ring that asks for the maximum loan, the most common amount, leaves no template. One large prosecuted South Carolina ring with over 400 applications is invisible to every screen I built. So the absence of a template says nothing about the absence of fraud.
+**Blind spots.** This method only catches preparers who reuse an income figure. A ring that asks for the maximum loan, the most common amount, leaves no template. One large South Carolina prosecution covering over 400 applications is invisible to every screen I built. So the absence of a template says nothing about the absence of fraud.
 
 ## 8. What I tried that didn't work
 
@@ -122,7 +122,7 @@ Kept on purpose, because negative results show how much weight the positive ones
 - **"Online lenders give out maximum loans more often":** shrinks from 3–4x to about 1.4x once you compare like with like (same period, same industry).
 - **Property records (land use, unrelated people at one address):** no usable signal.
 - **Licence and inspection matching:** no power (section 4).
-- **Federal court index search:** inconclusive. It finds well under half of known PPP defendants by name, and can miss co-defendants in ring cases (section 6).
+- **Federal court index search:** inconclusive. It finds well under half of known PPP defendants by name, and can miss co-defendants in multi-defendant cases (section 6).
 
 ## 9. Method and data
 
