@@ -25,9 +25,9 @@ FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-se
 # Surfaces match GitHub's light and dark page backgrounds. Series colours are the dataviz reference
 # palette's slots 1 (blue, comparison) and 2 (orange, the $96,700 template), validated for both modes.
 THEMES = {
-    "light": dict(bg="#ffffff", text="#1f2328", text2="#59636e", grid="#e6eaef", axis="#8c959f",
+    "light": dict(mode="light", bg="#ffffff", text="#1f2328", text2="#59636e", grid="#e6eaef", axis="#8c959f",
                   blue="#257de0", orange="#f47230"),
-    "dark": dict(bg="#0d1117", text="#f0f6fc", text2="#9198a1", grid="#262c36", axis="#656c76",
+    "dark": dict(mode="dark", bg="#0d1117", text="#f0f6fc", text2="#9198a1", grid="#262c36", axis="#656c76",
                  blue="#338ced", orange="#e76624"),
 }
 
@@ -195,6 +195,54 @@ def draw_weekly(t, weeks, ys, d0, d1):
     return s
 
 
+def draw_status(t):
+    """'Where it stands' diagram: established -> open question -> waiting on -> next."""
+    W, H = 760, 300
+    s = Svg(W, H, t, "Where it stands",
+            "Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, "
+            "41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, "
+            "134 borrowers, about $4.05 million outside any known case. Waiting on: a federal court search and "
+            "business licence records. Next: referral to the SBA Inspector General.")
+    tint = {"light": ("#eaf2fd", "#fdf0e9"), "dark": ("#0f2540", "#3a2012")}[t["mode"]]
+    styles = {"done": (t["blue"], tint[0], None), "open": (t["orange"], tint[1], None),
+              "wait": (t["axis"], t["bg"], "5 4"), "next": (t["axis"], t["bg"], None)}
+
+    def box(x, y, w, h, kind, lines, bold_first=True):
+        stroke, fill, dash = styles[kind]
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        s.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" '
+                       f'stroke-width="1.5"{d}/>')
+        y0 = y + h / 2 - (len(lines) - 1) * 8 + 4
+        for i, ln in enumerate(lines):
+            s.text(x + w / 2, y0 + i * 16, ln, 12 if i or not bold_first else 12.5, t["text"] if i == 0 else t["text2"],
+                   "middle", "600" if i == 0 and bold_first else "normal")
+        return (x, y, w, h)
+
+    def arrow(a, b):
+        x1, y1 = a[0] + a[2], a[1] + a[3] / 2
+        x2, y2 = b[0], b[1] + b[3] / 2
+        mx = (x1 + x2) / 2
+        s.parts.append(f'<path d="M{x1:.1f},{y1:.1f} C{mx:.1f},{y1:.1f} {mx:.1f},{y2:.1f} {x2 - 6:.1f},{y2:.1f}" '
+                       f'fill="none" stroke="{t["axis"]}" stroke-width="1.2"/>')
+        s.parts.append(f'<path d="M{x2 - 7:.1f},{y2 - 4:.1f} L{x2:.1f},{y2:.1f} L{x2 - 7:.1f},{y2 + 4:.1f}" '
+                       f'fill="none" stroke="{t["axis"]}" stroke-width="1.2"/>')
+
+    cols = [(16, 186, "ESTABLISHED"), (232, 160, "OPEN QUESTION"), (424, 180, "WAITING ON"), (636, 108, "NEXT")]
+    for x, w, head in cols:
+        s.text(x + w / 2, 30, head, 11, t["text2"], "middle", "600")
+    a1 = box(16, 46, 186, 66, "done", ["194 loans claim $96,700", "≈ 8 expected by chance"])
+    a2 = box(16, 124, 186, 66, "done", ["Not lender software", "41–156× more common locally"])
+    a3 = box(16, 202, 186, 66, "done", ["On 10 of 12 loans", "in a federal fraud case"])
+    b = box(232, 112, 160, 90, "open", ["184 loans", "134 borrowers, ≈ $4.05M", "outside any known case"])
+    c1 = box(424, 66, 180, 76, "wait", ["Federal court search", "Are any of the 134", "charged?"])
+    c2 = box(424, 172, 180, 76, "wait", ["Licence records", "Did the businesses exist", "before 2020?"])
+    d = box(636, 112, 108, 90, "next", ["Referral to", "the SBA Inspector", "General"], bold_first=False)
+    for a in (a1, a2, a3):
+        arrow(a, b)
+    arrow(b, c1); arrow(b, c2); arrow(c1, d); arrow(c2, d)
+    return s
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
@@ -208,12 +256,13 @@ def main():
         draw_spike(t, xs, ys, expected, n_elig).save(OUT / f"spike-{mode}.svg")
         draw_lenders(t, lend).save(OUT / f"lenders-{mode}.svg")
         draw_weekly(t, weeks, wy, d0, d1).save(OUT / f"weekly-{mode}.svg")
+        draw_status(t).save(OUT / f"status-{mode}.svg")
     print(f"$96,700 bin: {ys[40]} loans; neighbour mean {expected:.2f}; detector n={t967['n']} exp={t967['expected']} p={t967['p']:.1e}")
     print(f"Weeks: {len(weeks)} ({d0} to {d1}); weekly counts {wy}")
     print(f"{'Lender':<20}{'Tri n':>8}{'Tri $96.7k':>11}{'per 1k':>8}{'Rest n':>9}{'Rest $96.7k':>12}{'per 1k':>8}")
     for d in lend:
         print(f"{d['lender']:<20}{d['tri_n']:>8,}{d['tri_t']:>11}{d['a']:>8.1f}{d['rest_n']:>9,}{d['rest_t']:>12}{d['b']:>8.2f}")
-    print(f"Wrote 6 SVGs to {OUT.relative_to(ROOT)}/")
+    print(f"Wrote 8 SVGs to {OUT.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Where it stands</title>
+<desc>Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Waiting on: a federal court search and business licence records. Next: referral to the SBA Inspector General.</desc>
+<rect width="760" height="300" fill="#0d1117"/>
+<text x="109.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">ESTABLISHED</text>
+<text x="312.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">OPEN QUESTION</text>
+<text x="514.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">WAITING ON</text>
+<text x="690.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">NEXT</text>
+<rect x="16" y="46" width="186" height="66" rx="6" fill="#0f2540" stroke="#338ced" stroke-width="1.5"/>
+<text x="109.0" y="75.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">194 loans claim $96,700</text>
+<text x="109.0" y="91.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">≈ 8 expected by chance</text>
+<rect x="16" y="124" width="186" height="66" rx="6" fill="#0f2540" stroke="#338ced" stroke-width="1.5"/>
+<text x="109.0" y="153.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">Not lender software</text>
+<text x="109.0" y="169.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">41–156× more common locally</text>
+<rect x="16" y="202" width="186" height="66" rx="6" fill="#0f2540" stroke="#338ced" stroke-width="1.5"/>
+<text x="109.0" y="231.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">On 10 of 12 loans</text>
+<text x="109.0" y="247.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">in a federal fraud case</text>
+<rect x="232" y="112" width="160" height="90" rx="6" fill="#3a2012" stroke="#e76624" stroke-width="1.5"/>
+<text x="312.0" y="145.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">184 loans</text>
+<text x="312.0" y="161.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">134 borrowers, ≈ $4.05M</text>
+<text x="312.0" y="177.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">outside any known case</text>
+<rect x="424" y="66" width="180" height="76" rx="6" fill="#0d1117" stroke="#656c76" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="514.0" y="92.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">Federal court search</text>
+<text x="514.0" y="108.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">Are any of the 134</text>
+<text x="514.0" y="124.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">charged?</text>
+<rect x="424" y="172" width="180" height="76" rx="6" fill="#0d1117" stroke="#656c76" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="514.0" y="198.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">Licence records</text>
+<text x="514.0" y="214.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">Did the businesses exist</text>
+<text x="514.0" y="230.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">before 2020?</text>
+<rect x="636" y="112" width="108" height="90" rx="6" fill="#0d1117" stroke="#656c76" stroke-width="1.5"/>
+<text x="690.0" y="145.0" font-size="12" fill="#f0f6fc" text-anchor="middle" font-weight="normal">Referral to</text>
+<text x="690.0" y="161.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">the SBA Inspector</text>
+<text x="690.0" y="177.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">General</text>
+<path d="M202.0,79.0 C217.0,79.0 217.0,157.0 226.0,157.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M225.0,153.0 L232.0,157.0 L225.0,161.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M202.0,157.0 C217.0,157.0 217.0,157.0 226.0,157.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M225.0,153.0 L232.0,157.0 L225.0,161.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M202.0,235.0 C217.0,235.0 217.0,157.0 226.0,157.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M225.0,153.0 L232.0,157.0 L225.0,161.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M392.0,157.0 C408.0,157.0 408.0,104.0 418.0,104.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M417.0,100.0 L424.0,104.0 L417.0,108.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M392.0,157.0 C408.0,157.0 408.0,210.0 418.0,210.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M417.0,206.0 L424.0,210.0 L417.0,214.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M604.0,104.0 C620.0,104.0 620.0,157.0 630.0,157.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M629.0,153.0 L636.0,157.0 L629.0,161.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M604.0,210.0 C620.0,210.0 620.0,157.0 630.0,157.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+<path d="M629.0,153.0 L636.0,157.0 L629.0,161.0" fill="none" stroke="#656c76" stroke-width="1.2"/>
+</svg>

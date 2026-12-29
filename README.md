@@ -71,23 +71,10 @@ That's where the investigation started: I noticed the figure in the case's loans
 
 ## Where it stands
 
-```mermaid
-flowchart TD
-    A["ESTABLISHED<br/>194 loans claim one income, $96,700<br/>about 8 expected by chance"]:::done
-    B["ESTABLISHED<br/>Not lender software:<br/>41-156x more common locally, within every lender"]:::done
-    C["ESTABLISHED<br/>Same figure on 10 of 12 loans<br/>in a federal fraud case"]:::done
-    D["OPEN QUESTION<br/>184 loans, 134 borrowers, about $4.05M<br/>outside any known case"]:::open
-    E["WAITING<br/>Federal court search (PACER):<br/>are any of the 134 charged?"]:::wait
-    F["WAITING<br/>Business licence records from local governments:<br/>did the food trucks exist before 2020?"]:::wait
-    G["NEXT<br/>Referral to the SBA Inspector General"]:::next
-    A --> B --> C --> D
-    D --> E --> G
-    D --> F --> G
-    classDef done fill:#e8f1fd,stroke:#257de0,color:#1f2328
-    classDef open fill:#fdeee6,stroke:#f47230,color:#1f2328
-    classDef wait fill:#f6f8fa,stroke:#8c959f,stroke-dasharray:4 3,color:#1f2328
-    classDef next fill:#ffffff,stroke:#8c959f,color:#1f2328
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/status-dark.svg">
+  <img alt="Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Waiting on: a federal court search and business licence records. Next: referral to the SBA Inspector General." src="figures/status-light.svg" width="760">
+</picture>
 
 ## What we're waiting on, and how it changes the finding
 
