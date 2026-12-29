@@ -73,20 +73,19 @@ That's where the investigation started: I noticed the figure in the case's loans
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/status-dark.svg">
-  <img alt="Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Waiting on: a federal court search and business licence records. Next: referral to the SBA Inspector General." src="figures/status-light.svg" width="760">
+  <img alt="Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Waiting on: court records and local business records. Next: update the findings as records arrive." src="figures/status-light.svg" width="760">
 </picture>
 
-## What we're waiting on, and how it changes the finding
+## What's next
 
-| Waiting on | Status | If it shows… | …then |
-|---|---|---|---|
-| **Federal court records** (PACER, the courts' own index, which lists every defendant) | Account approval pending. Search plan [written and committed in advance](findings/2026-12-26-template-pacer-check.md). | Template borrowers charged **more often** than a matched comparison group | The template marks a prosecuted group beyond the one known case. A much stronger finding. |
-| | | **Similar** rates | No court evidence beyond the known case, *yet*. Not an all-clear: sealed cases don't show, and PPP fraud can be charged for 10 years. |
-| **Business licences with owner names** from local governments | Requested from Charleston County, North Charleston and Dorchester County (Dec 22–29, 2026); Summerville's request is being filed. Charleston County is compiling its list at no fee. SC law allows 20 business days plus 35 days. | Template "food trucks" **rarely** licensed before 2020, while comparable food borrowers in the same ZIPs are | Evidence many of the businesses didn't exist. PPP required a business operating by Feb 15, 2020. |
-| | | **Similar** licence rates | The businesses may be real; the template would point to a preparer standardising income rather than invented businesses. |
-| **State mobile-food permit files** (SC Dept. of Agriculture) | Interim reply; fee estimate pending | Same test as the licences, using health permits | Same as above |
+The open question is waiting on outside information: court records, and business records requested from public agencies. Those usually take one to two months. What comes back decides the next step, and this page will be updated either way.
 
-Unincorporated Berkeley County issues no business licences, so this test can't cover borrowers there.
+| Waiting on | If it shows… | …it means |
+|---|---|---|
+| **Court records** | Template borrowers charged **more often** than a matched comparison group | The template marks a prosecuted group beyond the one known case. A much stronger finding. |
+| | **Similar** rates | No court evidence beyond the known case, *yet*. Not an all-clear: sealed cases don't show, and PPP fraud can be charged for 10 years. |
+| **Local business records** | Template "food trucks" **rarely** on record before 2020, while comparable food borrowers in the same ZIPs are | Evidence many of the businesses didn't exist. PPP required a business operating by Feb 15, 2020. |
+| | **Similar** rates | The businesses may be real; the template would point to a preparer standardising income rather than invented businesses. |
 
 ## What this does and doesn't show
 
