@@ -2,6 +2,11 @@
 
 By Cooper DesMarteau
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/hero-dark.svg">
+  <img alt="Chart of every non-round $25 income figure implied by PPP loans in four counties, from $0 to $100,000. All but one sit under a ceiling of 31 loans. One orange bar, $96,700, rises to 194 loans." src="../figures/hero-light.svg" width="760">
+</picture>
+
 **Summary**
 
 - In spring 2021, **194 Paycheck Protection Program loans**, 95% of them in the Charleston, SC area, were approved for borrowers whose loan amounts all imply the same annual income: **$96,700**. Neighbouring income figures get about 8 loans each, and of the 9,024 non-round income bins in the area's loans, the next busiest holds 31.
@@ -32,7 +37,7 @@ I first noticed the figure in the loans of a federal fraud case (section 5), the
 
 | | Four-county area (Charleston, Berkeley, Dorchester SC; Mecklenburg NC; 72,859 loans) |
 |---|---|
-| Loans with implied income $96,700 | 194 (expected from neighbouring bins: about 8) |
+| Loans with implied income $96,700 | 194 (neighbouring bins average about 8) |
 | Borrowers (distinct names) | 140 |
 | Dollars | about $4.28 million |
 | Where | 185 of 194 (95%) in the Charleston tri-county, which holds about 40% of the area's loans. Mostly North Charleston, Summerville and Ladson |

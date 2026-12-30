@@ -3,13 +3,19 @@
 Computed from the same code as the findings (ppp_templates.templates(), the platform-check query),
 so the charts match the write-up by construction. Aggregates only: no names, no loan numbers.
 
+  figures/hero-{light,dark}.svg      every non-round $25 implied-income bin up to $100,000 (local extract)
   figures/spike-{light,dark}.svg     loans per $25 implied-income bin around $96,700 (local extract)
   figures/lenders-{light,dark}.svg   $96,700 loans per 1,000, Charleston area vs rest of SC+NC, by lender
   figures/weekly-{light,dark}.svg    local $96,700 loans by week approved
+  figures/status-{light,dark}.svg    where the investigation stands (hand-written text)
+  outputs/social-card.{svg,png}      1280x640 link-preview card (PNG needs rsvg-convert; not committed)
+
+Style: one accent (orange) marks the $96,700 loans; everything else is a neutral gray, so the outlier is
+the only loud thing on each chart.
 
 Usage: python3 scripts/make_figures.py      (needs data/raw/ppp_local_240930.csv and data/ledger.duckdb)
 """
-import collections, datetime, sys
+import collections, datetime, shutil, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,13 +28,16 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "figures"
 TEMPLATE = 96700
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-# Surfaces match GitHub's light and dark page backgrounds. Series colours are the dataviz reference
-# palette's slots 1 (blue, comparison) and 2 (orange, the $96,700 template), validated for both modes.
+# Surfaces match GitHub's light and dark page backgrounds. The accent is the dataviz reference palette's
+# slot 2 (orange) for the $96,700 template; context marks are a neutral gray ("highlight one, gray the
+# rest"). Checked with the palette validator in both modes: CVD separation accent vs gray >= 13 (protan),
+# gray >= 3:1 against the surface; the light-mode orange is 2.9:1, so every orange mark is direct-labelled
+# and the numbers are also in the README table. The status diagram still uses the blue.
 THEMES = {
     "light": dict(mode="light", bg="#ffffff", text="#1f2328", text2="#59636e", grid="#e6eaef", axis="#8c959f",
-                  blue="#257de0", orange="#f47230"),
+                  muted="#8c959f", accent="#f47230", blue="#257de0", orange="#f47230"),
     "dark": dict(mode="dark", bg="#0d1117", text="#f0f6fc", text2="#9198a1", grid="#262c36", axis="#656c76",
-                 blue="#338ced", orange="#e76624"),
+                 muted="#6e7681", accent="#e76624", blue="#338ced", orange="#e76624"),
 }
 
 
@@ -37,15 +46,16 @@ def esc(s):
 
 
 class Svg:
-    def __init__(self, w, h, t, title, desc):
+    def __init__(self, w, h, t, title, desc, font=FONT):
         self.w, self.h, self.t = w, h, t
         self.parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-                      f'role="img" font-family="{FONT}">', f"<title>{esc(title)}</title>", f"<desc>{esc(desc)}</desc>",
+                      f'role="img" font-family="{font}">', f"<title>{esc(title)}</title>", f"<desc>{esc(desc)}</desc>",
                       f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>']
 
-    def text(self, x, y, s, size=12, color=None, anchor="start", weight="normal"):
+    def text(self, x, y, s, size=12, color=None, anchor="start", weight="normal", spacing=None):
+        ls = f' letter-spacing="{spacing}"' if spacing is not None else ""
         self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color or self.t["text"]}" '
-                          f'text-anchor="{anchor}" font-weight="{weight}">{esc(s)}</text>')
+                          f'text-anchor="{anchor}" font-weight="{weight}"{ls}>{esc(s)}</text>')
 
     def line(self, x1, y1, x2, y2, color, width=1, dash=None):
         d = f' stroke-dasharray="{dash}"' if dash else ""
@@ -76,42 +86,94 @@ class Svg:
         path.write_text("\n".join(self.parts + ["</svg>"]) + "\n")
 
 
-def spike_data(rows):
-    counts = collections.Counter(round(implied_income(r) / BIN) * BIN for r in rows if eligible(r))
+def bin_counts(rows):
+    """Loans per $25 implied-income bin, non-round amounts only (the detector's eligible() filter)."""
+    return collections.Counter(round(implied_income(r) / BIN) * BIN for r in rows if eligible(r))
+
+
+def spike_data(counts):
     xs = [TEMPLATE + k * BIN for k in range(-40, 41)]
     nbr = [counts.get(TEMPLATE + k * BIN, 0) for k in range(-40, 41) if abs(k) > 2]
     return xs, [counts.get(x, 0) for x in xs], sum(nbr) / len(nbr)
 
 
-def draw_spike(t, xs, ys, expected, n_elig):
-    W, H, L, R, T, B = 760, 340, 56, 24, 72, 48
-    s = Svg(W, H, t, "One income figure, 194 loans",
-            f"Bar chart. Loans by the annual income their amount implies, in $25 bins from $95,700 to $97,700. "
-            f"The $96,700 bin holds {ys[40]} loans; neighbouring bins average {expected:.1f}.")
-    s.text(L, 28, "One income figure, 194 loans", 17, weight="600")
-    s.text(L, 48, f"PPP loans in the four focus counties by the annual income each loan amount implies "
-                  f"($25 bins; non-round amounts only)", 12, t["text2"])
-    pw, ph, base = W - L - R, H - T - B, H - B
-    ymax = 200
+def hero_stats(counts):
+    lo = {x: n for x, n in counts.items() if x <= 100000}
+    hi = [n for x, n in counts.items() if x > 100000]
+    return dict(bins=len(counts), shown=len(lo), hidden=len(hi), hidden_max=max(hi),
+                runner_up=max(n for x, n in counts.items() if x != TEMPLATE), n=counts[TEMPLATE])
+
+
+def skyline(s, counts, st, x0, base, pw, ph, ymax, big=False):
+    """Every non-round $25 bin up to $100,000 as a 1px gray line; $96,700 as the one orange bar.
+    Shared by the README hero chart and the link-preview card."""
+    t = s.t
+    k = 1.6 if big else 1.0
+    X = lambda inc: x0 + pw * inc / 100000
+    Y = lambda n: base - ph * n / ymax
+    segs = "".join(f"M{X(x):.1f} {base:.1f}V{Y(n):.1f}" for x, n in sorted(counts.items())
+                   if x <= 100000 and x != TEMPLATE)
+    s.parts.append(f'<path d="{segs}" stroke="{t["muted"]}" stroke-width="{k:.1f}" fill="none"/>')
+    # ceiling: the busiest of all the other bins
+    yr = Y(st["runner_up"])
+    s.line(x0, yr, X(TEMPLATE) - 8 * k, yr, t["text2"], 1)
+    s.line(X(TEMPLATE) + 8 * k, yr, x0 + pw, yr, t["text2"], 1)
+    s.text(x0 + 4, yr - 7 * k, f"Busiest of the other {st['bins'] - 1:,} income figures: {st['runner_up']} loans",
+           12 * k, t["text2"], weight="500")
+    sx, w = X(TEMPLATE), 5 * k
+    s.vbar(sx - w / 2, base, w, ph * st["n"] / ymax, t["accent"])
+    top = Y(st["n"])
+    s.text(sx - 12 * k, top + 15 * k, "$96,700", 17 * k, t["text"], "end", "700")
+    s.text(sx - 12 * k, top + 35 * k, f"{st['n']} loans", 14 * k, t["text2"], "end", "500")
+
+
+def draw_hero(t, counts, st):
+    W, H, L, R, T, B = 760, 460, 56, 24, 128, 80
+    base, pw, ph, ymax = H - B, W - L - R, H - T - B, 200
+    s = Svg(W, H, t, "194 loans, one income figure",
+            f"Chart of every non-round $25 implied-income bin up to $100,000 in the four focus counties' PPP loans "
+            f"({st['shown']:,} bins drawn). One bin, $96,700, holds {st['n']} loans; the busiest of the other "
+            f"{st['bins'] - 1:,} bins holds {st['runner_up']}. The {st['hidden']:,} bins above $100,000 are not drawn; "
+            f"none holds more than {st['hidden_max']}.")
+    s.text(24, 84, f"{st['n']}", 72, t["text"], weight="700", spacing=-2)
+    s.text(158, 52, "PPP loans imply the same income figure: $96,700", 20, t["text"], weight="600")
+    s.text(158, 79, f"The next busiest of {st['bins']:,} income figures in the same counties holds {st['runner_up']}.",
+           15, t["text2"])
     for v in range(0, ymax + 1, 50):
         y = base - ph * v / ymax
         s.line(L, y, W - R, y, t["grid"] if v else t["axis"])
         s.text(L - 8, y + 4, f"{v}", 11, t["text2"], "end")
-    step = pw / len(xs)
-    for i, (x, n) in enumerate(zip(xs, ys)):
-        s.vbar(L + i * step + 1, base, step - 2, ph * min(n, ymax) / ymax, t["orange"] if x == TEMPLATE else t["blue"])
-    ey = base - ph * expected / ymax
-    s.line(L, ey, W - R, ey, t["text2"], 1, "4 3")
-    s.line(W - R - 250, T + 58, W - R - 226, T + 58, t["text2"], 1, "4 3")
-    s.text(W - R - 220, T + 62, f"neighbouring bins average ≈ {expected:.0f} loans", 11, t["text2"])
-    sx = L + 40 * step + step / 2
-    top = base - ph * ys[40] / ymax
-    s.text(sx + 10, top + 14, f"{ys[40]} loans at $96,700", 13, t["text"], "start", "600")
-    for k in (-40, -20, 0, 20, 40):
-        x = L + (40 + k) * step + step / 2
+    s.text(L - 8, T - 14, "Loans per $25 income bin", 11, t["text2"], "start")
+    skyline(s, counts, st, L, base, pw, ph, ymax)
+    for v in range(0, 100001, 25000):
+        x = L + pw * v / 100000
         s.line(x, base, x, base + 4, t["axis"])
-        s.text(x, base + 18, f"${TEMPLATE + k * BIN:,}", 11, t["text2"], "middle")
-    s.text(L + pw / 2, H - 8, "Implied annual income", 11, t["text2"], "middle")
+        s.text(x, base + 18, f"${v:,}", 11, t["text2"], "middle" if 0 < v < 100000 else ("start" if v == 0 else "end"))
+    s.text(L + pw / 2, base + 38, "Annual income implied by the loan amount (non-round amounts only)", 12, t["text2"],
+           "middle")
+    s.text(24, H - 12, f"Charleston, Berkeley and Dorchester (SC) and Mecklenburg (NC) counties. Not drawn: the "
+                       f"{st['hidden']:,} bins above $100,000, none holding more than {st['hidden_max']} loans.",
+           10.5, t["text2"])
+    return s
+
+
+def draw_card(t, counts, st):
+    """1280x640 link-preview card (GitHub social preview, LinkedIn, Slack). Rendered to PNG locally."""
+    W, H, M = 1280, 640, 64
+    base, pw, ph, ymax = 560, W - 2 * M, 300, 200
+    s = Svg(W, H, t, "194 PPP loans, one income figure", "Link-preview card for the $96,700 template write-up.",
+            font="'Adwaita Sans', Inter, " + FONT)
+    s.text(M - 6, 158, f"{st['n']}", 150, t["text"], weight="800", spacing=-6)
+    s.text(M + 290, 96, "PPP loans, one income figure:", 44, t["text"], weight="700")
+    s.text(M + 290, 148, "$96,700", 44, t["text"], weight="700")
+    s.text(M + 290, 194, f"95% in the Charleston, SC area. The next busiest of", 24, t["text2"])
+    s.text(M + 290, 226, f"{st['bins']:,} income figures in the same counties holds {st['runner_up']}.", 24, t["text2"])
+    s.line(M, base, W - M, base, t["axis"], 1.5)
+    skyline(s, counts, st, M, base, pw, ph, ymax, big=True)
+    for v in (0, 50000, 100000):
+        s.text(M + pw * v / 100000, base + 30, f"${v:,}", 19, t["text2"], ["start", "middle", "end"][v // 50000])
+    s.text(W / 2, H - 22, "Each gray line is one $25 income bin (non-round amounts, four counties)  ·  public SBA data",
+           19, t["text2"], "middle")
     return s
 
 
@@ -125,18 +187,52 @@ def lender_data():
     return named + [r for r in rows if r["lender"] == "all other lenders"]
 
 
+def draw_spike(t, xs, ys, expected):
+    W, H, L, R, T, B = 760, 360, 56, 24, 84, 52
+    s = Svg(W, H, t, "Up close: $96,700 and its neighbours",
+            f"Bar chart. Loans by the annual income their amount implies, in $25 bins from $95,700 to $97,700. "
+            f"The $96,700 bin holds {ys[40]} loans; neighbouring bins average {expected:.1f}.")
+    s.text(24, 32, "Up close: $96,700 and its neighbours", 20, weight="600")
+    s.text(24, 56, "Loans per $25 implied-income bin, $95,700 to $97,700, four focus counties (non-round amounts only)",
+           13, t["text2"])
+    pw, ph, base = W - L - R, H - T - B, H - B
+    ymax = 200
+    for v in range(0, ymax + 1, 50):
+        y = base - ph * v / ymax
+        s.line(L, y, W - R, y, t["grid"] if v else t["axis"])
+        s.text(L - 8, y + 4, f"{v}", 11, t["text2"], "end")
+    step = pw / len(xs)
+    for i, (x, n) in enumerate(zip(xs, ys)):
+        s.vbar(L + i * step + 1, base, step - 2, ph * min(n, ymax) / ymax, t["accent"] if x == TEMPLATE else t["muted"])
+    sx = L + 40 * step + step / 2
+    top = base - ph * ys[40] / ymax
+    s.text(sx + 12, top + 15, f"{ys[40]} loans at $96,700", 15, t["text"], "start", "700")
+    ey = base - ph * expected / ymax
+    s.line(L, ey, sx - step, ey, t["text2"], 1)
+    s.line(sx + step, ey, W - R, ey, t["text2"], 1)
+    s.text(L + 4, base - ph * 32 / ymax, f"Neighbouring bins average ≈ {expected:.0f} loans", 13, t["text2"],
+           "start", "500")
+    for k in (-40, -20, 0, 20, 40):
+        x = L + (40 + k) * step + step / 2
+        s.line(x, base, x, base + 4, t["axis"])
+        s.text(x, base + 18, f"${TEMPLATE + k * BIN:,}", 11, t["text2"], "middle")
+    s.text(L + pw / 2, H - 10, "Implied annual income", 12, t["text2"], "middle")
+    return s
+
+
 def draw_lenders(t, data):
-    W, L, R, T = 760, 150, 70, 88
-    rowh, barh = 46, 13
-    H = T + rowh * len(data) + 40
-    s = Svg(W, H, t, "Within every lender, $96,700 is a Charleston-area figure",
+    W, L, R, T = 760, 150, 84, 104
+    rowh, barh = 52, 16
+    H = T + rowh * len(data) + 44
+    lo, hi = min(d["a"] / d["b"] for d in data[:-1]), max(d["a"] / d["b"] for d in data[:-1])
+    s = Svg(W, H, t, f"Same four lenders, {lo:.0f}–{hi:.0f}× more common in the Charleston area",
             "Horizontal bar chart. $96,700-template loans per 1,000 one-person 2021 loans, Charleston tri-county vs "
             "the rest of SC and NC, for four online lenders and all other lenders combined. " +
             "; ".join(f"{d['lender']}: {d['a']:.1f} vs {d['b']:.1f}" for d in data) + ".")
-    s.text(24, 28, "Within every lender, $96,700 is a Charleston-area figure", 17, weight="600")
-    s.text(24, 48, "$96,700-template loans per 1,000 one-person loans approved in 2021, SC + NC", 12, t["text2"])
-    s.swatch(24, 72, t["orange"], "Charleston, Berkeley, Dorchester counties")
-    s.swatch(300, 72, t["blue"], "Rest of South Carolina and North Carolina")
+    s.text(24, 32, f"Same four lenders, {lo:.0f}–{hi:.0f}× more common in the Charleston area", 20, weight="600")
+    s.text(24, 56, "$96,700 loans per 1,000 one-person loans approved in 2021, by lender", 13, t["text2"])
+    s.swatch(24, 84, t["accent"], "Charleston, Berkeley, Dorchester counties")
+    s.swatch(310, 84, t["muted"], "Rest of South Carolina and North Carolina")
     pw = W - L - R
     xmax = 90
     base_y = T + rowh * len(data)
@@ -144,18 +240,20 @@ def draw_lenders(t, data):
         x = L + pw * v / xmax
         s.line(x, T - 6, x, base_y, t["grid"] if v else t["axis"])
         s.text(x, base_y + 16, f"{v}", 11, t["text2"], "middle")
-    s.text(W - R, 72, "Ratio", 12, t["text2"], "end")
+    s.text(W - 24, 84, "Ratio", 12, t["text2"], "end", "600")
     for i, d in enumerate(data):
         y = T + i * rowh + 6
         name = d["lender"].replace(" SBF", "").replace(" Capital", "")
         name = "All other lenders" if name == "all other lenders" else name
-        s.text(L - 10, y + barh + 4, name, 13, t["text"], "end")
-        s.hbar(L, y, pw * d["a"] / xmax, barh, t["orange"])
-        s.text(L + pw * d["a"] / xmax + 6, y + barh - 2, f"{d['a']:.1f}", 11, t["text"])
-        s.hbar(L, y + barh + 3, pw * d["b"] / xmax, barh, t["blue"])
-        s.text(L + pw * d["b"] / xmax + 6, y + 2 * barh + 1, f"{d['b']:.1f}", 11, t["text2"])
+        s.text(L - 12, y + barh + 5, name, 14, t["text"], "end", "500")
+        s.hbar(L, y, pw * d["a"] / xmax, barh, t["accent"])
+        s.text(L + pw * d["a"] / xmax + 6, y + barh - 3, f"{d['a']:.1f}", 12, t["text"], weight="600")
+        s.hbar(L, y + barh + 3, pw * d["b"] / xmax, barh, t["muted"])
+        s.text(L + pw * d["b"] / xmax + 6, y + 2 * barh, f"{d['b']:.1f}", 12, t["text2"])
         ratio = d["a"] / d["b"] if d["b"] else float("inf")
-        s.text(W - R + 50, y + barh + 4, f"{ratio:.0f}×", 13, t["text"], "end", "600")
+        s.text(W - 24, y + barh + 8, f"{ratio:.0f}×", 20 if i < len(data) - 1 else 16, t["text"], "end",
+               "700" if i < len(data) - 1 else "500")
+    s.text(L + pw / 2, base_y + 36, "$96,700 loans per 1,000", 12, t["text2"], "middle")
     return s
 
 
@@ -169,13 +267,14 @@ def weekly_data(rows, loans):
 
 
 def draw_weekly(t, weeks, ys, d0, d1):
-    W, H, L, R, T, B = 760, 300, 56, 24, 72, 44
+    W, H, L, R, T, B = 760, 320, 56, 24, 84, 48
+    peak = max(range(len(ys)), key=ys.__getitem__)
     s = Svg(W, H, t, "Approved in a burst",
             f"Column chart. Local $96,700-template loans by week approved, {d0:%b %d, %Y} to {d1:%b %d, %Y}. "
             + "; ".join(f"week of {w:%b %d}: {n}" for w, n in zip(weeks, ys)) + ".")
-    s.text(L, 28, "Approved in a burst", 17, weight="600")
-    s.text(L, 48, f"Local $96,700 loans by week approved: all {sum(ys)} between {d0:%b %-d} and {d1:%b %-d, %Y}",
-           12, t["text2"])
+    s.text(24, 32, "Approved in a burst", 20, weight="600")
+    s.text(24, 56, f"Local $96,700 loans by week approved: all {sum(ys)} between {d0:%b %-d} and {d1:%b %-d, %Y}",
+           13, t["text2"])
     pw, ph, base = W - L - R, H - T - B, H - B
     ymax = max(10, ((max(ys) + 9) // 10) * 10)
     for v in range(0, ymax + 1, 10 if ymax <= 50 else 20):
@@ -183,15 +282,16 @@ def draw_weekly(t, weeks, ys, d0, d1):
         s.line(L, y, W - R, y, t["grid"] if v else t["axis"])
         s.text(L - 8, y + 4, f"{v}", 11, t["text2"], "end")
     step = pw / len(weeks)
-    peak = max(range(len(ys)), key=ys.__getitem__)
+    bw = min(24, step - 8)
     for i, (w, n) in enumerate(zip(weeks, ys)):
         x = L + i * step
-        s.vbar(x + 3, base, step - 6, ph * n / ymax, t["orange"])
-        if i == peak:
-            s.text(x + step / 2, base - ph * n / ymax - 6, f"{n}", 11, t["text"], "middle", "600")
+        s.vbar(x + (step - bw) / 2, base, bw, ph * n / ymax, t["accent"])
         if w.day <= 7 or i == 0:
             s.text(x + step / 2, base + 18, f"{w:%b %-d}", 11, t["text2"], "middle")
-    s.text(L + pw / 2, H - 6, "Week approved", 11, t["text2"], "middle")
+    px, py = L + peak * step + step / 2, base - ph * ys[peak] / ymax
+    s.text(px + bw / 2 + 8, py + 14, f"{ys[peak]} in one week", 15, t["text"], "start", "700")
+    s.text(px + bw / 2 + 8, py + 33, f"(week of {weeks[peak]:%b %-d})", 13, t["text2"], "start")
+    s.text(L + pw / 2, H - 8, "Week approved (weeks start on Monday)", 12, t["text2"], "middle")
     return s
 
 
@@ -247,23 +347,33 @@ def draw_status(t):
 def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
-    xs, ys, expected = spike_data(rows)
-    n_elig = sum(map(eligible, rows))
+    counts = bin_counts(rows)
+    xs, ys, expected = spike_data(counts)
+    st = hero_stats(counts)
     ts, _ = templates(rows)
     t967 = next(t for t in ts if t["income"] == TEMPLATE)
     weeks, wy, d0, d1 = weekly_data(rows, set(t967["loans"]))
     lend = lender_data()
     for mode, t in THEMES.items():
-        draw_spike(t, xs, ys, expected, n_elig).save(OUT / f"spike-{mode}.svg")
+        draw_hero(t, counts, st).save(OUT / f"hero-{mode}.svg")
+        draw_spike(t, xs, ys, expected).save(OUT / f"spike-{mode}.svg")
         draw_lenders(t, lend).save(OUT / f"lenders-{mode}.svg")
         draw_weekly(t, weeks, wy, d0, d1).save(OUT / f"weekly-{mode}.svg")
         draw_status(t).save(OUT / f"status-{mode}.svg")
+    card = ROOT / "outputs" / "social-card.svg"
+    card.parent.mkdir(exist_ok=True)
+    draw_card(THEMES["dark"], counts, st).save(card)
+    if shutil.which("rsvg-convert"):
+        subprocess.run(["rsvg-convert", "-w", "1280", "-h", "640", str(card), "-o", str(card.with_suffix(".png"))],
+                       check=True)
+    print(f"Bins: {st['bins']:,} non-round ({st['shown']:,} up to $100,000 drawn; {st['hidden']:,} above, max "
+          f"{st['hidden_max']}); $96,700 holds {st['n']}; runner-up {st['runner_up']}")
     print(f"$96,700 bin: {ys[40]} loans; neighbour mean {expected:.2f}; detector n={t967['n']} exp={t967['expected']} p={t967['p']:.1e}")
     print(f"Weeks: {len(weeks)} ({d0} to {d1}); weekly counts {wy}")
     print(f"{'Lender':<20}{'Tri n':>8}{'Tri $96.7k':>11}{'per 1k':>8}{'Rest n':>9}{'Rest $96.7k':>12}{'per 1k':>8}")
     for d in lend:
         print(f"{d['lender']:<20}{d['tri_n']:>8,}{d['tri_t']:>11}{d['a']:>8.1f}{d['rest_n']:>9,}{d['rest_t']:>12}{d['b']:>8.2f}")
-    print(f"Wrote 8 SVGs to {OUT.relative_to(ROOT)}/")
+    print(f"Wrote 10 SVGs to {OUT.relative_to(ROOT)}/ and the link-preview card to outputs/")
 
 
 if __name__ == "__main__":
