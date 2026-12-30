@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ppp_common import load
 from ppp_templates import BIN, eligible, implied_income, templates
 import template_platform_check as pc
+import template_detector_recheck as tr
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,11 +98,32 @@ def spike_data(counts):
     return xs, [counts.get(x, 0) for x in xs], sum(nbr) / len(nbr)
 
 
-def hero_stats(counts):
+def hero_stats(counts, t967, rows):
     lo = {x: n for x, n in counts.items() if x <= 100000}
     hi = [n for x, n in counts.items() if x > 100000]
-    return dict(bins=len(counts), shown=len(lo), hidden=len(hi), hidden_max=max(hi),
-                runner_up=max(n for x, n in counts.items() if x != TEMPLATE), n=counts[TEMPLATE])
+    loans = set(t967["loans"])
+    dollars = sum(float(r["CurrentApprovalAmount"] or 0) for r in rows if r["LoanNumber"] in loans)
+    # Search-adjusted odds (template_detector_recheck.py): chance that ANY $25 bin reaches this count if each
+    # varied like its own neighbours. Published only as a bound, and only if it holds with the fitted tail
+    # fattened (size x0.75), the fattest tail the other bins' counts don't contradict.
+    p_fit, _ = tr.search_adjusted(counts, counts[TEMPLATE])
+    p_fat, _ = tr.search_adjusted(counts, counts[TEMPLATE], size_scale=0.75)
+    assert p_fat < 1e-6, f"odds bound no longer holds (x0.75: {p_fat:.1e}); update the hero and card wording"
+    return dict(bins=len(counts), shown=len(lo), hidden=len(hi), hidden_max=max(hi), p_fit=p_fit, p_fat=p_fat,
+                runner_up=max(n for x, n in counts.items() if x != TEMPLATE), n=counts[TEMPLATE],
+                dollars=dollars, people=t967["people"])
+
+
+ODDS_NOTE = "If $96,700 behaved like the other income figures, the chance any figure would reach 194 loans is " \
+            "under 1 in a million."
+
+
+def tiles(s, items, xs, y, vsize, lsize, gap):
+    """Stat tiles: big value in text ink, one or two label lines under it."""
+    for (value, lines), x in zip(items, xs):
+        s.text(x, y, value, vsize, s.t["text"], weight="700", spacing=-1 if vsize < 60 else -3)
+        for i, ln in enumerate(lines):
+            s.text(x + 2, y + gap + i * lsize * 1.3, ln, lsize, s.t["text2"])
 
 
 def skyline(s, counts, st, x0, base, pw, ph, ymax, big=False):
@@ -128,17 +150,18 @@ def skyline(s, counts, st, x0, base, pw, ph, ymax, big=False):
 
 
 def draw_hero(t, counts, st):
-    W, H, L, R, T, B = 760, 460, 56, 24, 128, 80
+    W, H, L, R, T, B = 760, 500, 56, 24, 164, 100
     base, pw, ph, ymax = H - B, W - L - R, H - T - B, 200
-    s = Svg(W, H, t, "194 loans, one income figure",
-            f"Chart of every non-round $25 implied-income bin up to $100,000 in the four focus counties' PPP loans "
-            f"({st['shown']:,} bins drawn). One bin, $96,700, holds {st['n']} loans; the busiest of the other "
-            f"{st['bins'] - 1:,} bins holds {st['runner_up']}. The {st['hidden']:,} bins above $100,000 are not drawn; "
-            f"none holds more than {st['hidden_max']}.")
-    s.text(24, 84, f"{st['n']}", 72, t["text"], weight="700", spacing=-2)
-    s.text(158, 52, "PPP loans imply the same income figure: $96,700", 20, t["text"], weight="600")
-    s.text(158, 79, f"The next busiest of {st['bins']:,} income figures in the same counties holds {st['runner_up']}.",
-           15, t["text2"])
+    s = Svg(W, H, t, f"${st['dollars'] / 1e6:.1f} million in suspect loans, one income figure",
+            f"{st['n']} PPP loans totalling ${st['dollars'] / 1e6:.1f} million, to {st['people']} borrowers, imply the "
+            f"same annual income, $96,700. {ODDS_NOTE} Chart of every non-round $25 implied-income bin up to "
+            f"$100,000 in the four focus counties' loans ({st['shown']:,} bins drawn): one bin, $96,700, holds "
+            f"{st['n']} loans; the busiest of the other {st['bins'] - 1:,} holds {st['runner_up']}. The "
+            f"{st['hidden']:,} bins above $100,000 are not drawn; none holds more than {st['hidden_max']}.")
+    tiles(s, [(f"{st['n']}", ["loans, one income", "figure: $96,700"]),
+              (f"${st['dollars'] / 1e6:.1f}M", ["in suspect loans,", f"to {st['people']} borrowers"]),
+              ("<1 in 1M", ["odds any income figure gets", "this busy by coincidence*"])],
+          (24, 226, 446), 66, 48, 13.5, 26)
     for v in range(0, ymax + 1, 50):
         y = base - ph * v / ymax
         s.line(L, y, W - R, y, t["grid"] if v else t["axis"])
@@ -151,8 +174,9 @@ def draw_hero(t, counts, st):
         s.text(x, base + 18, f"${v:,}", 11, t["text2"], "middle" if 0 < v < 100000 else ("start" if v == 0 else "end"))
     s.text(L + pw / 2, base + 38, "Annual income implied by the loan amount (non-round amounts only)", 12, t["text2"],
            "middle")
-    s.text(24, H - 12, f"Charleston, Berkeley and Dorchester (SC) and Mecklenburg (NC) counties. Not drawn: the "
-                       f"{st['hidden']:,} bins above $100,000, none holding more than {st['hidden_max']} loans.",
+    s.text(24, H - 28, f"* {ODDS_NOTE}", 10.5, t["text2"])
+    s.text(24, H - 12, f"Charleston, Berkeley, Dorchester (SC) and Mecklenburg (NC) counties. Not drawn: the "
+                       f"{st['hidden']:,} bins above $100,000 (at most {st['hidden_max']} loans each).",
            10.5, t["text2"])
     return s
 
@@ -160,20 +184,20 @@ def draw_hero(t, counts, st):
 def draw_card(t, counts, st):
     """1280x640 link-preview card (GitHub social preview, LinkedIn, Slack). Rendered to PNG locally."""
     W, H, M = 1280, 640, 64
-    base, pw, ph, ymax = 560, W - 2 * M, 300, 200
-    s = Svg(W, H, t, "194 PPP loans, one income figure", "Link-preview card for the $96,700 template write-up.",
+    base, pw, ph, ymax = 556, W - 2 * M, 230, 200
+    s = Svg(W, H, t, f"{st['n']} suspect PPP loans, one income figure", "Link-preview card for the $96,700 template write-up.",
             font="'Adwaita Sans', Inter, " + FONT)
-    s.text(M - 6, 158, f"{st['n']}", 150, t["text"], weight="800", spacing=-6)
-    s.text(M + 290, 96, "PPP loans, one income figure:", 44, t["text"], weight="700")
-    s.text(M + 290, 148, "$96,700", 44, t["text"], weight="700")
-    s.text(M + 290, 194, f"95% in the Charleston, SC area. The next busiest of", 24, t["text2"])
-    s.text(M + 290, 226, f"{st['bins']:,} income figures in the same counties holds {st['runner_up']}.", 24, t["text2"])
+    s.text(M, 84, f"{st['n']} suspect PPP loans, one income figure: $96,700", 42, t["text"], weight="700")
+    tiles(s, [(f"{st['n']}", ["loans"]),
+              (f"${st['dollars'] / 1e6:.1f}M", [f"lent to {st['people']} borrowers"]),
+              ("<1 in 1M", ["odds any income figure gets", "this busy by coincidence*"])],
+          (M - 4, 330, 700), 214, 104, 24, 40)
     s.line(M, base, W - M, base, t["axis"], 1.5)
     skyline(s, counts, st, M, base, pw, ph, ymax, big=True)
     for v in (0, 50000, 100000):
-        s.text(M + pw * v / 100000, base + 30, f"${v:,}", 19, t["text2"], ["start", "middle", "end"][v // 50000])
-    s.text(W / 2, H - 22, "Each gray line is one $25 income bin (non-round amounts, four counties)  ·  public SBA data",
-           19, t["text2"], "middle")
+        s.text(M + pw * v / 100000, base + 28, f"${v:,}", 18, t["text2"], ["start", "middle", "end"][v // 50000])
+    s.text(W / 2, H - 18, "* if $96,700 behaved like the other income figures  ·  95% of the loans in the Charleston, "
+                          "SC area  ·  public SBA data", 18, t["text2"], "middle")
     return s
 
 
@@ -349,9 +373,9 @@ def main():
     rows = load()
     counts = bin_counts(rows)
     xs, ys, expected = spike_data(counts)
-    st = hero_stats(counts)
     ts, _ = templates(rows)
     t967 = next(t for t in ts if t["income"] == TEMPLATE)
+    st = hero_stats(counts, t967, rows)
     weeks, wy, d0, d1 = weekly_data(rows, set(t967["loans"]))
     lend = lender_data()
     for mode, t in THEMES.items():
@@ -368,6 +392,8 @@ def main():
                        check=True)
     print(f"Bins: {st['bins']:,} non-round ({st['shown']:,} up to $100,000 drawn; {st['hidden']:,} above, max "
           f"{st['hidden_max']}); $96,700 holds {st['n']}; runner-up {st['runner_up']}")
+    print(f"${st['dollars']:,.0f} approved, {st['people']} borrowers; search-adjusted odds {st['p_fit']:.1e} fitted, "
+          f"{st['p_fat']:.1e} with the tail fattened (size x0.75)")
     print(f"$96,700 bin: {ys[40]} loans; neighbour mean {expected:.2f}; detector n={t967['n']} exp={t967['expected']} p={t967['p']:.1e}")
     print(f"Weeks: {len(weeks)} ({d0} to {d1}); weekly counts {wy}")
     print(f"{'Lender':<20}{'Tri n':>8}{'Tri $96.7k':>11}{'per 1k':>8}{'Rest n':>9}{'Rest $96.7k':>12}{'per 1k':>8}")

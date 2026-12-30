@@ -1,17 +1,17 @@
-# One income figure, 194 loans
+# $4.3 million in suspect PPP loans, one income figure
 
-**Tracing a PPP application template in Charleston, SC, using public data.**
+**194 loans in Charleston, SC imply the same annual income, $96,700. Tracing where it came from, using public data.**
 
 By Cooper DesMarteau
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/hero-dark.svg">
-  <img alt="Chart of every non-round $25 income figure implied by PPP loans in four counties, from $0 to $100,000. All but one sit under a ceiling of 31 loans. One orange bar, $96,700, rises to 194 loans." src="figures/hero-light.svg" width="760">
+  <img alt="194 loans, $4.3 million in suspect loans to 140 borrowers, odds under 1 in a million that any income figure gets this busy by coincidence. Chart of every non-round $25 income figure implied by PPP loans in four counties, from $0 to $100,000: all but one sit under a ceiling of 31 loans; one orange bar, $96,700, rises to 194." src="figures/hero-light.svg" width="760">
 </picture>
 
-In spring 2021, 194 Paycheck Protection Program loans, 95% of them in the Charleston, SC area, went to 140 borrowers whose loan amounts all imply the same annual income: **$96,700**. Neighbouring income figures get about 8 loans each. The same figure appears on 10 of the 12 loans in a 2023 federal fraud case from North Charleston. A search of the federal criminal cases filed in South Carolina since April 2020 found no confirmed charges against the other 134 borrowers. This repo holds the analysis, the code, every test (including the ones that failed), and what is still being checked.
+In spring 2021, 194 Paycheck Protection Program loans worth **$4.3 million**, 95% of them in the Charleston, SC area, went to 140 borrowers whose loan amounts all imply the same annual income: **$96,700**. Neighbouring income figures get about 8 loans each. If $96,700 behaved like the other income figures, the chance of any figure drawing this many loans would be **under 1 in a million**. About $3 million of the money was later forgiven. The same figure appears on 10 of the 12 loans in a 2023 federal fraud case from North Charleston. A search of the federal criminal cases filed in South Carolina since April 2020 found no confirmed charges against the other 134 borrowers. This repo holds the analysis, the code, every test (including the ones that failed), and what is still being checked.
 
-> **Status:** active, last updated 2026-12-29. These are statistical findings about a group of applications. **No individual is accused of anything**, and no borrower is named anywhere in this repo. → [What this does and doesn't show](#what-this-does-and-doesnt-show)
+> **Status:** active, last updated 2026-12-29. These are statistical findings about a group of applications. "Suspect" means flagged by the statistics, not shown to be improper. **No individual is accused of anything**, and no borrower is named anywhere in this repo. → [What this does and doesn't show](#what-this-does-and-doesnt-show)
 
 **Start here:** [the full write-up](writeup/96700-template.md) (10-minute read).
 
@@ -51,7 +51,7 @@ In spring 2021, 194 Paycheck Protection Program loans, 95% of them in the Charle
 | Benworth | 931 | 34 | 36.5 | 10,157 | 9 | 0.89 | 41× |
 | All other lenders | 6,052 | 2 | 0.3 | 86,638 | 24 | 0.28 | 1× |
 
-Top chart: all 9,024 non-round $25 bins in the four counties' loans; the 3,259 at or below $100,000 are drawn, and the 5,765 above hold at most 7 loans each. Close-up: the $96,700 bin holds 194 loans; the 76 neighbouring $25 bins (±$1,000, excluding ±$50) average 7.97. Neighbour counts vary far more than a Poisson model assumes (variance 49.8, mean 8.0), so the Poisson tail (p ≈ 2.3 × 10⁻¹⁹⁰) overstates the odds; a negative binomial fitted to the same neighbours gives p ≈ 10⁻¹⁴. Of the 9,024 non-round bins, the next busiest holds 31. Stratified per-lender ratios (Mantel-Haenszel; approval week × industry × draw): Benworth 33×, Fountainhead 14×, Harvest 46×, Lendistry 24×, all others 1×; each rests on 4 to 7 template loans outside the area. Weekly counts (weeks starting Feb 15 through May 24): 1, 2, 0, 0, 0, 8, 5, 38, 15, 18, 67, 2, 10, 18, 10.
+Top chart: all 9,024 non-round $25 bins in the four counties' loans; the 3,259 at or below $100,000 are drawn, and the 5,765 above hold at most 7 loans each. Close-up: the $96,700 bin holds 194 loans; the 76 neighbouring $25 bins (±$1,000, excluding ±$50) average 7.97. Neighbour counts vary far more than a Poisson model assumes (variance 49.8, mean 8.0), so the Poisson tail (p ≈ 2.3 × 10⁻¹⁹⁰) overstates the odds; a negative binomial fitted to the same neighbours gives p ≈ 10⁻¹⁴ for that bin alone. Of the 9,024 non-round bins, the next busiest holds 31. Odds across every income figure: the chance that any $25 step in the data's range (about 28,800 of them) reaches 194 loans, if each varied like its own neighbours (negative binomial fitted per step, with $96,700 left out of the neighbourhoods), is about 1 in 90 million; it stays under 1 in a million for any tail the other bins allow (fitted size × 0.75 gives 1 in 1.2 million). A much fatter tail gives far higher odds (size × 0.5: 1 in 13,000), but that model predicts about 14 bins of 31+ loans where the data has 2. Stratified per-lender ratios (Mantel-Haenszel; approval week × industry × draw): Benworth 33×, Fountainhead 14×, Harvest 46×, Lendistry 24×, all others 1×; each rests on 4 to 7 template loans outside the area. Weekly counts (weeks starting Feb 15 through May 24): 1, 2, 0, 0, 0, 8, 5, 38, 15, 18, 67, 2, 10, 18, 10.
 
 Charts are generated by [`scripts/make_figures.py`](scripts/make_figures.py) from the same code as the findings.
 </details>
@@ -61,6 +61,7 @@ Charts are generated by [`scripts/make_figures.py`](scripts/make_figures.py) fro
 | | |
 |---|---|
 | Loans implying $96,700 | **194** (neighbouring figures: about 8 each) |
+| Chance any income figure gets this busy by coincidence | **Under 1 in a million** (if $96,700 behaved like the rest; see the details under the charts) |
 | Borrowers, dollars | 140 borrowers, $4.3 million |
 | In Charleston, Berkeley and Dorchester counties | 95% |
 | Claim mobile food service or food-service contracting | 73% |
@@ -163,7 +164,7 @@ scripts/pull_ppp.sh                          # ~30 min: stream SBA PPP files (SC
 python3 scripts/ppp_templates.py             # the template detector ($96,700 and others)
 python3 scripts/build_db.py                  # statewide SC + NC database (some tables need the inputs below)
 python3 scripts/template_platform_check.py   # per-lender check (raw and stratified)
-python3 scripts/template_detector_recheck.py # spike odds under two models; detector sensitivity check
+python3 scripts/template_detector_recheck.py # spike odds (search-adjusted, with a tail check); detector sensitivity check
 python3 scripts/make_figures.py              # the charts above
 python3 -m unittest discover tests           # tests on synthetic data
 ```
