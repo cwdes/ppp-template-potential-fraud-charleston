@@ -39,5 +39,46 @@ def main():
         print(f"{lender:<20}{tl:>12,}{tt:>9}{a:>8.2f}{rl:>13,}{rt:>9}{b:>8.2f}{(a / b if b else float('inf')):>7.0f}x")
 
 
+# Robustness (added 2026-12-29 after an outside review asked for it; not part of the original plan):
+# could the within-lender gap come from the tri-county simply having more of the loan types the template
+# favours? Stratify by approval week, industry group and draw, then pool with a Mantel-Haenszel rate ratio.
+Q_STRATA = """
+with base as (
+  select case when p.OriginatingLender ilike '%fountainhead%' then 'Fountainhead SBF'
+              when p.OriginatingLender ilike '%lendistry%' or p.OriginatingLender ilike '%BSD Capital%' then 'Lendistry'
+              when p.OriginatingLender ilike '%benworth%' then 'Benworth Capital'
+              when p.OriginatingLender ilike '%harvest small%' then 'Harvest SBF'
+              else 'all other lenders' end lender,
+         (p.ProjectState = 'SC' and upper(trim(p.ProjectCountyName)) in ('CHARLESTON', 'BERKELEY', 'DORCHESTER')) tri,
+         t.LoanNumber is not null t967,
+         strftime(strptime(p.DateApproved, '%m/%d/%Y'), '%G-%V') wk,
+         case when trim(p.NAICSCode) in ('722330', '722310') then trim(p.NAICSCode)
+              when trim(p.NAICSCode) like '72%' then 'other 72' else 'other' end ind,
+         p.ProcessingMethod draw
+  from ppp p left join (select LoanNumber from template_loans where income = 96700) t using (LoanNumber)
+  where p.BusinessType in ('Sole Proprietorship', 'Independent Contractors', 'Self-Employed Individuals')
+    and right(p.DateApproved, 4) = '2021')
+select lender, wk, ind, draw, count(*) filter (where tri), count(*) filter (where tri and t967),
+       count(*) filter (where not tri), count(*) filter (where not tri and t967)
+from base group by all
+"""
+
+
+def stratified(con):
+    acc = {}
+    for lender, wk, ind, draw, n1, a, n0, b in con.execute(Q_STRATA).fetchall():
+        if not n1 or not n0:
+            continue  # a stratum only counts if both areas have loans in it
+        num, den, t1, t0 = acc.get(lender, (0.0, 0.0, 0, 0))
+        acc[lender] = (num + a * n0 / (n1 + n0), den + b * n1 / (n1 + n0), t1 + a, t0 + b)
+    print("\nRobustness: Mantel-Haenszel rate ratio (tri-county vs rest), strata = ISO week x industry "
+          "(722330, 722310, other 72, other) x draw (PPP/PPS); strata with loans in both areas only\n")
+    print(f"{'Lender':<20}{'MH ratio':>10}{'$96,700 in tri (kept)':>24}{'rest (kept)':>13}")
+    for lender in sorted(acc, key=lambda l: (l == "all other lenders", l)):
+        num, den, t1, t0 = acc[lender]
+        print(f"{lender:<20}{(num / den if den else float('inf')):>9.0f}x{t1:>24}{t0:>13}")
+
+
 if __name__ == "__main__":
     main()
+    stratified(duckdb.connect(str(DB), read_only=True))

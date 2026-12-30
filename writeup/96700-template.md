@@ -4,16 +4,16 @@ By Cooper DesMarteau
 
 **Summary**
 
-- In spring 2021, **194 Paycheck Protection Program loans**, 95% of them in the Charleston, SC area, were approved for borrowers who all reported the same annual income: **$96,700**. Chance predicts about 8. The probability of seeing 194 by chance is around 10⁻¹⁹⁰.
+- In spring 2021, **194 Paycheck Protection Program loans**, 95% of them in the Charleston, SC area, were approved for borrowers whose loan amounts all imply the same annual income: **$96,700**. Neighbouring income figures get about 8 loans each, and of the 9,024 non-round income bins in the area's loans, the next busiest holds 31.
 - The loans are nearly all one-person businesses: 73% claim mobile food service or food-service contracting, 95% are in Charleston, Berkeley and Dorchester counties, and all were approved between February 19 and May 29, 2021. They total **$4.3 million** across **140 borrowers**.
 - The figure is **not a software default**. 183 of the 194 came through four online lenders, and within each lender the figure is **41 to 156 times more common in the Charleston area** than anywhere else they lent in the Carolinas. The source is local.
 - **It links to a federal fraud case.** 10 of the 12 loans in a 2023 federal case from North Charleston carry the same figure. The other **184 loans (134 borrowers, about $4.05 million)** are not part of any public prosecution I could find. A search of the federal criminal cases filed in South Carolina since April 2020 found no confirmed charges against those borrowers. They match defendants' names no more often than a comparison group does (section 6).
 - **Most of it was forgiven or written off.** Of those 184 loans, 124 were forgiven and 52 were charged off as unpaid (SBA data as of 30 September 2024).
 - None of this shows what any individual borrower knew or intended. It shows that the applications had a **common origin**.
 
-## 1. How a loan amount reveals a claimed income
+## 1. How a loan amount reveals an implied income
 
-A PPP loan for a one-person business was set by formula: **annual income ÷ 12 × 2.5**. In 2021, second-draw loans to food and accommodation businesses (industry codes starting 72) used **3.5** instead of 2.5. So every loan amount in the SBA's public data can be run backwards to the income the applicant reported.
+A PPP loan for a one-person business was set by formula: **annual income ÷ 12 × 2.5**. In 2021, second-draw loans to food and accommodation businesses (industry codes starting 72) used **3.5** instead of 2.5. So every loan amount in the SBA's public data can be run backwards to the income figure the applicant used. From 4 March 2021, sole proprietors and other Schedule C filers could use either gross income or net profit (SBA interim final rule, 86 FR 13149), so it may be either; the tax forms themselves aren't public. I call it the **implied income**. What matters here is that 194 applications used the same one.
 
 Real incomes are messy. When people estimate, they round: to a monthly, weekly or hourly figure, or to a round annual number. So across thousands of loans, implied incomes spread out smoothly, with bumps at round numbers. A figure that isn't round, and that shows up far more often than its neighbours, is a fingerprint. It suggests many applications were filled in from the same source.
 
@@ -23,6 +23,8 @@ I built a detector on that idea and ran it over every PPP loan in South Carolina
 2. Drop human-round incomes and incomes at the $100,000 cap.
 3. Compare each $25 income bin with the 76 bins within $1,000 of it (skipping the two nearest on each side).
 4. Correct for testing every bin (Bonferroni).
+
+Two cautions about the detector. Real neighbouring bins vary more than its Poisson model assumes, and its baseline doesn't account for the round-number filter removing different shares of each bin. Both make modest flags look stronger than they are. A version that scales the baseline by each bin's eligible share is biased the other way, so I use it only as a sensitivity check. 3 of the 7 flags in the four-county area pass under both, $96,700 among them. Nothing in this write-up rests on the other flags.
 
 ## 2. The $96,700 template
 
@@ -41,6 +43,8 @@ I first noticed the figure in the loans of a federal fraud case (section 5), the
 | Forgiven | 133 of 194 (forgiveness totalling $2.97 million, including interest) |
 | Never repaid or forgiven (charged off) | 52 of 194 (27%), against 13.5% for 2021 one-person loans locally |
 
+**How unusual is 194?** A Poisson model, which assumes neighbouring bins vary only by chance, puts the odds near 10⁻¹⁹⁰. That overstates it: the neighbours vary about six times more than that model allows. A model fitted to that variation (negative binomial) gives about 10⁻¹⁴. The plainest comparison needs no model: of the 9,024 non-round income bins in the four-county data, the next busiest holds 31 loans. This one holds 194.
+
 Statewide in SC and NC, 254 loans carry the figure. Outside the Charleston area it is rare and scattered.
 
 ## 3. Is it a lender's software? No
@@ -57,9 +61,11 @@ The first objection a fraud analyst would raise: online lenders took 2021 applic
 | Lendistry | 38.5 (22 of 572) | 0.59 (4 of 6,745) | 65x |
 | All other lenders | 0.33 (2 of 6,052) | 0.28 (24 of 86,638) | 1x |
 
-Within every one of the four lenders, the figure is concentrated in the Charleston area. Outside it, those same lenders almost never produced it: 26 loans out of about 35,700. That pattern fits a **local** source, such as a preparer, a referral agent or a shared filled-in form, feeding applications into four online channels. It does not fit a quirk of one lender's software.
+The Charleston area might simply have more of the loan types the template favours: food codes, second draws, the spring 2021 weeks. So I compared like with like: same lender, same approval week, same industry group, same draw. The ratios shrink but stay large: Benworth 33x, Fountainhead 14x, Harvest 46x, Lendistry 24x, all other lenders 1x (Mantel-Haenszel rate ratios; added after an outside review). These are imprecise: outside the area, each lender made only 4 to 7 template loans.
 
-**Context on the channel.** Across 15 county-concentrated templates in SC and NC, these four lenders funded templated applications at 2 to 4 times the rate of other online lenders over the same weeks. A December 2022 House Select Subcommittee staff report on fintechs and PPP fraud lists three of them (Harvest, Benworth, Fountainhead) as partners of the same application platform, Womply's "Fast Lane". This is lender-level association only. The public SBA data has no field for who prepared or referred an application.
+Within every one of the four lenders, the figure is concentrated in the Charleston area. Outside it, those same lenders almost never produced it: 26 loans out of about 35,700. That pattern fits a **local** source, such as a preparer, a referral agent or a shared filled-in form, feeding applications into four online channels. It does not fit a quirk of one lender's software. A local intake channel, such as a preparer, a referral service or a shared form, isn't an alternative to this finding; it is the kind of common origin the finding describes.
+
+**Context on the channel.** Across 15 county-concentrated templates in SC and NC, these four lenders funded templated applications at 2 to 4 times the rate of other online lenders over the same weeks. That still holds on the 8 of those templates that pass under both versions of the detector's baseline: 11.7 to 16.5 per 1,000 against 4.2 to 5.5. A December 2022 House Select Subcommittee staff report on fintechs and PPP fraud lists three of them (Harvest, Benworth, Fountainhead) as partners of the same application platform, Womply's "Fast Lane". This is lender-level association only. The public SBA data has no field for who prepared or referred an application.
 
 ## 4. Could these be real food trucks with similar incomes?
 

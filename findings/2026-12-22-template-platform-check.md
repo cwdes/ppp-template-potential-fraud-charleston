@@ -22,6 +22,20 @@ $96,700-template loans per 1,000 one-person loans approved in 2021, SC+NC:
 | Lendistry | 572 | 22 | 38.5 | 6,745 | 4 | 0.59 | 65x |
 | All other lenders | 6,052 | 2 | 0.33 | 86,638 | 24 | 0.28 | 1x |
 
+## Robustness: like-for-like strata (added 2026-12-29 after an outside review; not pre-registered)
+
+Could the gap come from the tri-county having more of the loan types the template favours? Same universe, stratified by ISO approval week × industry group (722330, 722310, other 72, other) × draw (PPP/PPS), pooled with a Mantel-Haenszel rate ratio. Only strata with loans in both areas count. From `scripts/template_platform_check.py`.
+
+| Lender | Raw ratio | Stratified ratio | $96,700 loans kept (tri / rest) |
+|---|---|---|---|
+| Benworth Capital | 41x | 33x | 34 / 7 |
+| Fountainhead SBF | 156x | 14x | 74 / 4 |
+| Harvest SBF | 61x | 46x | 49 / 7 |
+| Lendistry | 65x | 24x | 22 / 4 |
+| All other lenders | 1x | 1x | 2 / 24 |
+
+The ratios shrink, most for Fountainhead (why wasn't checked). All four stay far above 1. The conclusion is unchanged. Counts outside the tri-county are small (4 to 7 per lender), so the stratified ratios are imprecise.
+
 ## What it shows
 
 - **Not a platform default.** Inside each of four separate lenders, the figure is 41 to 156 times more common in the Charleston tri-county than in the rest of SC and NC. Outside the Charleston area, those same lenders almost never produced it (26 loans across about 35,700).

@@ -70,6 +70,8 @@ Each business was allowed one first-draw and one second-draw loan. The match is 
 
 ## Statewide run: the out-of-sample test (409,241 SC+NC loans)
 
+> **Note added 2026-12-29: the detector overstates modest templates.** A synthetic test showed that its baseline (the plain average of neighbouring bins) ignores the round-number filter removing a different share of each bin; neighbour counts are also overdispersed. A version that scales the baseline by each bin's eligible share (`templates(rows, adjust=True)`) is biased the other way: most of the flags it adds sit next to round figures. So it is a sensitivity check, not a fix. Of the 103 statewide flags, 20 pass under both. Of the 15 county-concentrated templates below, 8 pass under both: $96,700, the four Sumter-centred templates ($98,325, $96,900, $96,425, $96,325), $85,600 (Florence), $87,550 (Greenwood) and $65,800 (Pitt). The 7 that don't all have 40 to 58 loans: $92,425 (Bamberg), $68,450 (Colleton), $66,650 (Aiken), $94,875 (Sumter), $89,125, $81,425 and $78,200. Their county concentration is still unusual, but the bin test no longer backs them. The lender comparison below still holds on the 8: four lenders at 11.7 to 16.5 per 1,000 against 4.2 to 5.5. Numbers from `scripts/template_detector_recheck.py`. The text below is unchanged.
+
 **Templates.** 103 incomes pass Bonferroni statewide. Many sit in the crowded $96k–$99.9k band and are spread across dozens of counties and lenders; those look like heaping just under the $100k cap, not preparers. **Geographic concentration** separates the ring-like ones: top-county share ÷ that county's share of all eligible loans.
 
 | Template income | Loans | Top county (share) | Concentration | Notes |

@@ -103,7 +103,7 @@ def draw_spike(t, xs, ys, expected, n_elig):
     ey = base - ph * expected / ymax
     s.line(L, ey, W - R, ey, t["text2"], 1, "4 3")
     s.line(W - R - 250, T + 58, W - R - 226, T + 58, t["text2"], 1, "4 3")
-    s.text(W - R - 220, T + 62, f"≈ {expected:.0f} loans expected per bin by chance", 11, t["text2"])
+    s.text(W - R - 220, T + 62, f"neighbouring bins average ≈ {expected:.0f} loans", 11, t["text2"])
     sx = L + 40 * step + step / 2
     top = base - ph * ys[40] / ymax
     s.text(sx + 10, top + 14, f"{ys[40]} loans at $96,700", 13, t["text"], "start", "600")
@@ -199,7 +199,7 @@ def draw_status(t):
     """'Where it stands' diagram: established -> open question -> follow-up (checked / pending) -> next."""
     W, H = 760, 300
     s = Svg(W, H, t, "Where it stands",
-            "Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, "
+            "Diagram. Established: 194 loans imply $96,700 where neighbouring figures get about 8; not lender software, "
             "41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, "
             "134 borrowers, about $4.05 million outside any known case. Checked: federal court records, no confirmed "
             "charges beyond the known case. Waiting on: local business records. Next: update the findings as records "
@@ -231,7 +231,7 @@ def draw_status(t):
     cols = [(16, 186, "ESTABLISHED"), (232, 160, "OPEN QUESTION"), (424, 180, "FOLLOW-UP"), (636, 108, "NEXT")]
     for x, w, head in cols:
         s.text(x + w / 2, 30, head, 11, t["text2"], "middle", "600")
-    a1 = box(16, 46, 186, 66, "done", ["194 loans claim $96,700", "≈ 8 expected by chance"])
+    a1 = box(16, 46, 186, 66, "done", ["194 loans imply $96,700", "neighbours get ≈ 8 each"])
     a2 = box(16, 124, 186, 66, "done", ["Not lender software", "41–156× more common locally"])
     a3 = box(16, 202, 186, 66, "done", ["On 10 of 12 loans", "in a federal fraud case"])
     b = box(232, 112, 160, 90, "open", ["184 loans", "134 borrowers, ≈ $4.05M", "outside any known case"])

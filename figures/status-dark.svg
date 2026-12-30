@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Where it stands</title>
-<desc>Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Checked: federal court records, no confirmed charges beyond the known case. Waiting on: local business records. Next: update the findings as records arrive.</desc>
+<desc>Diagram. Established: 194 loans imply $96,700 where neighbouring figures get about 8; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Checked: federal court records, no confirmed charges beyond the known case. Waiting on: local business records. Next: update the findings as records arrive.</desc>
 <rect width="760" height="300" fill="#0d1117"/>
 <text x="109.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">ESTABLISHED</text>
 <text x="312.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">OPEN QUESTION</text>
 <text x="514.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">FOLLOW-UP</text>
 <text x="690.0" y="30.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="600">NEXT</text>
 <rect x="16" y="46" width="186" height="66" rx="6" fill="#0f2540" stroke="#338ced" stroke-width="1.5"/>
-<text x="109.0" y="75.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">194 loans claim $96,700</text>
-<text x="109.0" y="91.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">≈ 8 expected by chance</text>
+<text x="109.0" y="75.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">194 loans imply $96,700</text>
+<text x="109.0" y="91.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">neighbours get ≈ 8 each</text>
 <rect x="16" y="124" width="186" height="66" rx="6" fill="#0f2540" stroke="#338ced" stroke-width="1.5"/>
 <text x="109.0" y="153.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="600">Not lender software</text>
 <text x="109.0" y="169.0" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="normal">41–156× more common locally</text>

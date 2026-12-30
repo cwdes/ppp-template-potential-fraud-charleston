@@ -4,7 +4,7 @@
 
 By Cooper DesMarteau
 
-In spring 2021, 194 Paycheck Protection Program loans, 95% of them in the Charleston, SC area, went to 140 borrowers who all reported the same annual income: **$96,700**. Chance predicts about 8. The same figure appears on 10 of the 12 loans in a 2023 federal fraud case from North Charleston. A search of the federal criminal cases filed in South Carolina since April 2020 found no confirmed charges against the other 134 borrowers. This repo holds the analysis, the code, every test (including the ones that failed), and what is still being checked.
+In spring 2021, 194 Paycheck Protection Program loans, 95% of them in the Charleston, SC area, went to 140 borrowers whose loan amounts all imply the same annual income: **$96,700**. Neighbouring income figures get about 8 loans each. The same figure appears on 10 of the 12 loans in a 2023 federal fraud case from North Charleston. A search of the federal criminal cases filed in South Carolina since April 2020 found no confirmed charges against the other 134 borrowers. This repo holds the analysis, the code, every test (including the ones that failed), and what is still being checked.
 
 > **Status:** active, last updated 2026-12-29. These are statistical findings about a group of applications. **No individual is accused of anything**, and no borrower is named anywhere in this repo. → [What this does and doesn't show](#what-this-does-and-doesnt-show)
 
@@ -19,14 +19,14 @@ In spring 2021, 194 Paycheck Protection Program loans, 95% of them in the Charle
   <img alt="Bar chart of loans by implied annual income in $25 steps. One bar, $96,700, holds 194 loans; the neighbouring bars average about 8." src="figures/spike-light.svg" width="760">
 </picture>
 
-**1. One number stands out.** Every PPP loan amount implies the income the applicant claimed: the loan is 2.5 months of income (3.5 for some second-draw restaurant loans). Because people estimate, round figures recur innocently. $96,700 isn't round, yet 194 loans (to 140 borrowers) claim exactly it. The odds of that by chance are about 1 in 10¹⁹⁰.
+**1. One number stands out.** Every PPP loan amount implies the income figure the applicant used: the loan is 2.5 months of income (3.5 for some second-draw restaurant loans). Because people estimate, round figures recur innocently. $96,700 isn't round, yet the amounts of 194 loans (to 140 borrowers) imply exactly it. Neighbouring $25 income bins hold about 8 loans each. Of all 9,024 non-round income bins in the area's loans, the next busiest holds 31.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/lenders-dark.svg">
   <img alt="Horizontal bar chart by lender. For four online lenders, $96,700 loans per 1,000 are 36.5 to 80.0 in the Charleston area against 0.5 to 0.9 elsewhere in the Carolinas, a ratio of 41 to 156 times. All other lenders: 0.3 in both." src="figures/lenders-light.svg" width="760">
 </picture>
 
-**2. It isn't a lender's software.** 183 of the 194 came through four online lenders. If their software had produced the figure, it would appear wherever they lent. Instead, within each lender it is **41 to 156 times more common in the Charleston area** than anywhere else in the Carolinas, so the source is local.
+**2. It isn't a lender's software.** 183 of the 194 came through four online lenders. If their software had produced the figure, it would appear wherever they lent. Instead, within each lender it is **41 to 156 times more common in the Charleston area** than anywhere else in the Carolinas, and still 14 to 46 times after matching on approval week, industry and first or second draw. (Those matched ratios are imprecise: outside the area, each lender made only 4 to 7 such loans.) So the source is local: something like a preparer, a referral service or a shared form, feeding applications into those lenders.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/weekly-dark.svg">
@@ -46,7 +46,7 @@ In spring 2021, 194 Paycheck Protection Program loans, 95% of them in the Charle
 | Benworth | 931 | 34 | 36.5 | 10,157 | 9 | 0.89 | 41× |
 | All other lenders | 6,052 | 2 | 0.3 | 86,638 | 24 | 0.28 | 1× |
 
-Spike: the $96,700 bin holds 194 loans; the 76 neighbouring $25 bins (±$1,000, excluding ±$50) average 7.97. Poisson tail p ≈ 2.3 × 10⁻¹⁹⁰, Bonferroni-corrected across all bins tested. Weekly counts (weeks starting Feb 15 through May 24): 1, 2, 0, 0, 0, 8, 5, 38, 15, 18, 67, 2, 10, 18, 10.
+Spike: the $96,700 bin holds 194 loans; the 76 neighbouring $25 bins (±$1,000, excluding ±$50) average 7.97. Neighbour counts vary far more than a Poisson model assumes (variance 49.8, mean 8.0), so the Poisson tail (p ≈ 2.3 × 10⁻¹⁹⁰) overstates the odds; a negative binomial fitted to the same neighbours gives p ≈ 10⁻¹⁴. Of the 9,024 non-round bins, the next busiest holds 31. Stratified per-lender ratios (Mantel-Haenszel; approval week × industry × draw): Benworth 33×, Fountainhead 14×, Harvest 46×, Lendistry 24×, all others 1×; each rests on 4 to 7 template loans outside the area. Weekly counts (weeks starting Feb 15 through May 24): 1, 2, 0, 0, 0, 8, 5, 38, 15, 18, 67, 2, 10, 18, 10.
 
 Charts are generated by [`scripts/make_figures.py`](scripts/make_figures.py) from the same code as the findings.
 </details>
@@ -88,7 +88,7 @@ Limits: sealed cases don't appear; magistrate-stage complaints (`mj`) and petty 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/status-dark.svg">
-  <img alt="Diagram. Established: 194 loans claim $96,700 with about 8 expected by chance; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Checked: federal court records, no confirmed charges beyond the known case. Waiting on: local business records. Next: update the findings as records arrive." src="figures/status-light.svg" width="760">
+  <img alt="Diagram. Established: 194 loans imply $96,700 where neighbouring figures get about 8; not lender software, 41 to 156 times more common locally; on 10 of 12 loans in a federal fraud case. Open question: 184 loans, 134 borrowers, about $4.05 million outside any known case. Checked: federal court records, no confirmed charges beyond the known case. Waiting on: local business records. Next: update the findings as records arrive." src="figures/status-light.svg" width="760">
 </picture>
 
 ## What's next
@@ -134,7 +134,9 @@ Court records have been checked (above). The remaining question is waiting on bu
   †PACER's party search failed on the site, so the list came from its case search (criminal `cr` cases; `mj` and `po` not pulled), one year at a time, with names read from case titles. One parsing fix followed the first file. All of this happened before any match output was read. After the run, a recall-miss diagnostic was added and the script was tidied, with identical results. The findings file lists each change.
 - **Controls:** every check has a comparison group, plus known defendants as a recall test. The free court index failed its own recall bar and is reported as inconclusive; the PACER search passed it.
 - **Corrections are kept**, with banners, in the dated findings files.
-- The original $96,700 detection and the per-lender check were exploratory, not pre-registered. The per-lender check was run to answer the most obvious objection.
+- The original $96,700 detection and the per-lender check were exploratory, not pre-registered. The per-lender check was run to answer the most obvious objection; the stratified version was added after an outside review.
+- **Known detector bias.** The round-number filter removes a different share of each income bin, and the detector's neighbour average doesn't account for that, so modest bins (about 20 to 60 loans) can look more significant than they are. A synthetic test found it. A version that scales the baseline by each bin's eligible share (`adjust=True`) is biased the other way: it inflates bins next to round figures. So it serves only as a sensitivity check, and a flag that passes under both is sturdier. Neither version corrects for overdispersion. Statewide, 20 of the 103 published flags pass under both; in the focus counties, 3 of 7. $96,700 passes under both, as do 8 of the 15 county-concentrated templates, and the lender comparison holds on those 8 (`scripts/template_detector_recheck.py`). The default is left as published, because the court checks' comparison groups were built from it.
+- **Tests:** `python3 -m unittest discover tests` (synthetic data only) covers the detector, the exact tests and the licence matchers.
 
 ## Repository map
 
@@ -152,11 +154,13 @@ From public SBA data alone:
 
 ```sh
 pip install -r requirements.txt
-scripts/pull_ppp.sh                          # ~30 min: stream SBA PPP files, keep the focus counties
+scripts/pull_ppp.sh                          # ~30 min: stream SBA PPP files (SC + NC, and the focus counties); stops on any failed download
 python3 scripts/ppp_templates.py             # the template detector ($96,700 and others)
 python3 scripts/build_db.py                  # statewide SC + NC database (some tables need the inputs below)
-python3 scripts/template_platform_check.py   # per-lender check
+python3 scripts/template_platform_check.py   # per-lender check (raw and stratified)
+python3 scripts/template_detector_recheck.py # spike odds under two models; detector sensitivity check
 python3 scripts/make_figures.py              # the charts above
+python3 -m unittest discover tests           # tests on synthetic data
 ```
 
 Some steps need inputs that aren't published because they name private individuals: the answer key of prosecuted defendants (built from Justice Department press releases), the records-request licence lists, the PACER case list (about $26 in PACER fees to rebuild), and the court-search outputs. Scripts that need them say so at the top.
