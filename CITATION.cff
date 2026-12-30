@@ -7,7 +7,7 @@ abstract: >-
   95% of them in the Charleston, SC area, whose amounts all imply the same non-round
   annual income ($96,700); of 9,024 non-round income bins in the same counties, the
   next busiest holds 31. Includes lender controls, entity resolution, pre-registered
-  court-record and licence checks, and the code to reproduce every number.
+  court-record and licence checks, and the analysis code.
 authors:
   - family-names: DesMarteau
     given-names: Cooper
