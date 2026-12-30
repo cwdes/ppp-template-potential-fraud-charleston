@@ -2,7 +2,6 @@
 
 **194 loans in Charleston, SC imply the same annual income, $96,700. Tracing where it came from, using public data.**
 
-By Cooper DesMarteau
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/hero-dark.svg">
