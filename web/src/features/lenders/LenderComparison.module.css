@@ -1,0 +1,14 @@
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 14px; font-size: 14px; line-height: 20px; }
+.key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; background: color-mix(in srgb, var(--line) 38%, var(--paper)); }
+.key .keyHere::before { background: var(--accent); }
+.lenders { margin: 0; padding: 0; }
+.lender { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.lender + .lender { margin-top: 14px; }
+.lender h4 { font-size: inherit; font-weight: 500; line-height: 24px; color: var(--text); }
+.times { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; font-size: 14px; line-height: 20px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.bar i { flex: none; min-width: 2px; height: 10px; border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--line) 38%, var(--paper)); transition: width .3s; }
+.bar .here { background: var(--accent); }
+.bar b { font-weight: 500; }
+.bar small { font-size: 13px; color: var(--quiet); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }

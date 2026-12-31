@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<!-- A bare page for working on the charts alone. The real one is the website's /ppp page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPP charts</title>
+<style>
+  :root { --paper: #f7f7f4; --line: #27333d; --accent: #8a5a4a; --text: #0e1011; --body: #1f2325; --quiet: #636b70; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: min(620px, 100% - 48px); margin: 40px auto; background: var(--paper); color: var(--body); font: 16px/25px 'Libre Franklin', Arial, sans-serif; }
+  [data-ppp] { margin-bottom: 48px; }
+</style>
+</head>
+<body>
+<div data-ppp="income"><p>Static income chart</p></div>
+<div data-ppp="calculator"><p>Static formula</p></div>
+<div data-ppp="lenders"><p>Static lender chart</p></div>
+<div data-ppp="weeks"><p>Static weekly chart</p></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

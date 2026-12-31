@@ -1,0 +1,12 @@
+.reading { min-height: 50px; margin-bottom: 10px; line-height: 25px; }
+.reading strong { font-weight: 600; font-size: 18px; color: var(--text); font-variant-numeric: tabular-nums; }
+.reading span { display: block; font-size: 15px; line-height: 22px; color: var(--body); }
+.note { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--quiet); text-wrap: pretty; }
+
+/* marks: grey for everything, the accent only for $96,700 */
+.bar { fill: color-mix(in srgb, var(--line) 38%, var(--paper)); }
+.hidden { fill: color-mix(in srgb, var(--line) 16%, var(--paper)); }
+.peak { fill: var(--accent); }
+.on { fill: color-mix(in srgb, var(--line) 80%, var(--paper)); }
+.axis { stroke: var(--quiet); }
+.grid { stroke: color-mix(in srgb, var(--line) 12%, transparent); }

@@ -64,19 +64,25 @@ from base group by all
 """
 
 
-def stratified(con):
+def matched_ratios(con):
+    """{lender: (Mantel-Haenszel ratio, $96,700 loans kept in the tri-county, kept in the rest)}"""
     acc = {}
     for lender, wk, ind, draw, n1, a, n0, b in con.execute(Q_STRATA).fetchall():
         if not n1 or not n0:
             continue  # a stratum only counts if both areas have loans in it
         num, den, t1, t0 = acc.get(lender, (0.0, 0.0, 0, 0))
         acc[lender] = (num + a * n0 / (n1 + n0), den + b * n1 / (n1 + n0), t1 + a, t0 + b)
+    return {k: (num / den if den else float("inf"), t1, t0) for k, (num, den, t1, t0) in acc.items()}
+
+
+def stratified(con):
+    acc = matched_ratios(con)
     print("\nRobustness: Mantel-Haenszel rate ratio (tri-county vs rest), strata = ISO week x industry "
           "(722330, 722310, other 72, other) x draw (PPP/PPS); strata with loans in both areas only\n")
     print(f"{'Lender':<20}{'MH ratio':>10}{'$96,700 in tri (kept)':>24}{'rest (kept)':>13}")
     for lender in sorted(acc, key=lambda l: (l == "all other lenders", l)):
-        num, den, t1, t0 = acc[lender]
-        print(f"{lender:<20}{(num / den if den else float('inf')):>9.0f}x{t1:>24}{t0:>13}")
+        ratio, t1, t0 = acc[lender]
+        print(f"{lender:<20}{ratio:>9.0f}x{t1:>24}{t0:>13}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+/* pan-y: a finger can still scroll the page from on top of the chart */
+.plot { display: block; max-width: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.plot text { font: 400 13px 'Libre Franklin', Arial, sans-serif; fill: var(--quiet); font-variant-numeric: tabular-nums; }
+.plot:focus:not(:focus-visible) { outline: 0; }

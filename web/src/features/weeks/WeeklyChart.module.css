@@ -1,0 +1,7 @@
+.title { font-weight: 500 !important; fill: var(--text) !important; }
+.event { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3; }
+.badge { fill: var(--text); }
+.number { fill: var(--paper) !important; font-weight: 600 !important; font-size: 12px !important; }
+.events { margin-top: 10px; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }
+.events li { display: block; }
+.events li + li { margin-top: 6px; }

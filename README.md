@@ -12,7 +12,7 @@ In spring 2021, 194 Paycheck Protection Program loans worth **$4.3 million**, 95
 
 > **Status:** active, last updated 2026-12-29. These are statistical findings about a group of applications. "Suspect" means flagged by the statistics, not shown to be improper. **No individual is accused of anything**, and no borrower is named anywhere in this repo. → [What this does and doesn't show](#what-this-does-and-doesnt-show)
 
-**Start here:** [the full write-up](writeup/96700-template.md) (10-minute read).
+**Start here:** [the full write-up](writeup/96700-template.md) (10-minute read), or [explore the charts](https://cwdes.com/ppp).
 
 ---
 
@@ -37,7 +37,7 @@ In spring 2021, 194 Paycheck Protection Program loans worth **$4.3 million**, 95
   <img alt="Column chart of $96,700 loans by week approved, February 19 to May 29, 2021, peaking at 67 in the week of April 26." src="figures/weekly-light.svg" width="760">
 </picture>
 
-**3. They arrived in a burst.** All 194 were approved between February 19 and May 29, 2021, with 67 in a single week.
+**3. They arrived in a burst.** All 194 were approved between February 19 and May 29, 2021, with 67 in a single week. That week was busy for all PPP loans in the four counties (3,542), but $96,700 was 18.9 of every 1,000 of them, against 1.2 or fewer in every week before March 22.
 
 <details>
 <summary>Numbers behind the charts</summary>
@@ -150,6 +150,7 @@ Court records have been checked (above). The remaining question is waiting on bu
 | [`writeup/96700-template.md`](writeup/96700-template.md) | The full write-up. Start here. |
 | [`findings/`](findings/) | Dated lab notes for every test, including failures and corrections |
 | [`scripts/`](scripts/) | Analysis code (Python 3, with DuckDB and PyArrow). `ppp_templates.py` is the detector. |
+| [`web/`](web/) | The interactive charts (React, TypeScript), fed by `scripts/export_web.py` |
 | [`figures/`](figures/) | README charts (light and dark), from `scripts/make_figures.py` |
 | [`docs/primer.md`](docs/primer.md), [`docs/sources.md`](docs/sources.md) | Field primer, and every data source evaluated |
 

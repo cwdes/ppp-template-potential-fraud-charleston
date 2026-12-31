@@ -1,0 +1,7 @@
+.toggle { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.toggle button {
+  padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 15px; color: var(--quiet);
+}
+.toggle button:hover { color: var(--text); }
+.toggle button[aria-pressed='true'] { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
